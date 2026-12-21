@@ -190,7 +190,7 @@ export function Predsednicki2026Page() {
             <label className="prb-filter bo-filter-place">
               <span className="bo-filter-label">Mesto</span>
               <select
-                className="ms-field-input"
+                className={`ms-field-input ${naselje ? 'is-set' : ''}`}
                 value={naselje}
                 onChange={(e) => setParam('naselje', e.target.value || null)}
               >

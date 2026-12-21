@@ -7705,6 +7705,10 @@ button { font-family: inherit; }
    Visinu meri ResizeObserver u --bo-sticky-h (na .page-bo), pa se sticky mapa
    i scroll-margin kartica računaju ispod njega. z-index: iznad Leaflet panela
    (do 700), ispod .topnav (1000). Pozadina se proteže preko cele širine. */
+/* Pozadina i linija sticky bloka namerno izlaze van ekrana (puna širina);
+   overflow-x: clip ih seče bez pravljenja scroll kontejnera (sticky radi),
+   inače telefon vidi stranicu širu od ekrana i umanji ceo prikaz. */
+.page-bo { overflow-x: clip; }
 .bo-sticky {
   position: sticky;
   top: var(--nav-h);
@@ -7735,14 +7739,54 @@ button { font-family: inherit; }
 }
 .bo-filter-grow { flex: 1; min-width: 220px; }
 .bo-filter-grow .ms-field-input { width: 100%; }
+
+/* Polja filtera: bela, zaobljena, sa strelicom (select) i lupom (pretraga),
+   da je na prvi pogled jasno da se bira / kuca. */
+.bo-filter-bar .ms-field-input {
+  height: 44px;
+  background-color: #fff;
+  border: 1.5px solid var(--line-2);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--navy);
+  box-shadow: 0 1px 2px rgba(29, 53, 87, 0.06);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bo-filter-bar .ms-field-input:hover { border-color: var(--muted); }
+.bo-filter-bar .ms-field-input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(194, 155, 71, 0.35);
+}
+.bo-filter-bar select.ms-field-input {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  padding: 0 38px 0 14px;
+  font-weight: 600;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231D3557' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.bo-filter-bar input.ms-field-input {
+  padding: 0 12px 0 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Ccircle cx='7' cy='7' r='5' fill='none' stroke='%238A8072' stroke-width='1.8'/%3E%3Cpath d='m11 11 3.5 3.5' stroke='%238A8072' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 14px center;
+}
+.bo-filter-bar input.ms-field-input::placeholder { color: #A79D90; }
+/* Aktivan filter (izabrano naselje / uneto ime) — tamniji okvir. */
+.bo-filter-bar select.ms-field-input.is-set,
+.bo-filter-bar input.ms-field-input:not(:placeholder-shown) { border-color: var(--navy); }
 .bo-clear {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: none;
-  border: 1px solid var(--line-2);
+  height: 44px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid var(--line-2);
   color: var(--ink-2);
-  padding: 9px 14px;
+  padding: 0 14px;
   font-size: 13px;
   cursor: pointer;
 }
@@ -7989,7 +8033,9 @@ button { font-family: inherit; }
   .bo-filter-place { flex: 0 0 38%; min-width: 0; }
   .bo-filter-place .ms-field-input { min-width: 0; width: 100%; }
   .bo-filter-grow { min-width: 0; }
-  .bo-clear { padding: 9px 11px; }
+  .bo-clear { padding: 0 13px; }
+  .bo-filter-bar select.ms-field-input { padding: 0 30px 0 11px; background-position: right 10px center; }
+  .bo-filter-bar input.ms-field-input { padding-left: 36px; background-position: 12px center; }
   .bo-clear-text { display: none; }
   .bo-chips {
     flex-wrap: nowrap;
