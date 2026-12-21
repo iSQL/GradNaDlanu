@@ -65,6 +65,21 @@ export function Predsednicki2026Page() {
 
   const mapRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef(new Map<number, HTMLElement>());
+  const pageRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+
+  // Sticky blok filtera menja visinu (prelom čipova, mobilni) — izmerena visina
+  // ide u --bo-sticky-h da bi sticky mapa i scroll-margin kartica stali ispod njega.
+  useEffect(() => {
+    const el = stickyRef.current;
+    const page = pageRef.current;
+    if (!el || !page) return;
+    const ro = new ResizeObserver(() => {
+      page.style.setProperty('--bo-sticky-h', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     document.title = 'Birački odbori – Predsednički izbori 2026 · zabari.net';
@@ -111,6 +126,15 @@ export function Predsednicki2026Page() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, naselje, qf, predlagac, memberFilterOn]);
 
+  const matchCount = useMemo(
+    () =>
+      memberFilterOn
+        ? visible.reduce((n, m) => n + [...m.stalni, ...m.prosireni].filter(memberMatches).length, 0)
+        : 0,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [visible, qf, predlagac, memberFilterOn],
+  );
+
   const selected = useMemo(
     () => visible.find((m) => m.broj === selBroj) ?? null,
     [visible, selBroj],
@@ -149,7 +173,7 @@ export function Predsednicki2026Page() {
   const anyFilter = !!naselje || !!q || !!predlagac;
 
   return (
-    <div className="page page-bo">
+    <div className="page page-bo" ref={pageRef}>
       <div className="page-shell bo-shell">
         <header className="page-head">
           <div className="bo-eyebrow">Izbori za predsednika Republike · 27. decembar 2026.</div>
@@ -161,85 +185,94 @@ export function Predsednicki2026Page() {
           </p>
         </header>
 
-        <div className="bo-filter-bar">
-          <label className="prb-filter">
-            Mesto
-            <select
-              className="ms-field-input"
-              value={naselje}
-              onChange={(e) => setParam('naselje', e.target.value || null)}
+        <div className="bo-sticky" ref={stickyRef}>
+          <div className="bo-filter-bar">
+            <label className="prb-filter bo-filter-place">
+              <span className="bo-filter-label">Mesto</span>
+              <select
+                className="ms-field-input"
+                value={naselje}
+                onChange={(e) => setParam('naselje', e.target.value || null)}
+              >
+                <option value="">Sva naselja</option>
+                {naselja.map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="prb-filter bo-filter-grow">
+              <span className="bo-filter-label">Ime člana</span>
+              <input
+                className="ms-field-input"
+                type="search"
+                placeholder="npr. Petrović ili Marko Marković"
+                value={q}
+                onChange={(e) => setParam('ime', e.target.value || null)}
+              />
+            </label>
+            {anyFilter && (
+              <button className="bo-clear" onClick={clearAll} aria-label="Poništi filtere" title="Poništi filtere">
+                <span className="bo-clear-x" aria-hidden="true">✕</span>
+                <span className="bo-clear-text">Poništi filtere</span>
+              </button>
+            )}
+          </div>
+
+          <div className="bo-chips" role="group" aria-label="Predlagač">
+            <button
+              className={`prb-chip ${!predlagac ? 'is-active' : ''}`}
+              onClick={() => setParam('predlagac', null)}
             >
-              <option value="">Sva naselja</option>
-              {naselja.map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="prb-filter bo-filter-grow">
-            Ime člana
-            <input
-              className="ms-field-input"
-              type="search"
-              placeholder="npr. Petrović ili Marko Marković"
-              value={q}
-              onChange={(e) => setParam('ime', e.target.value || null)}
-            />
-          </label>
-          {anyFilter && (
-            <button className="bo-clear" onClick={clearAll}>
-              Poništi filtere
+              Svi predlagači
             </button>
+            {PREDLAGAC_ORDER.map((id) => {
+              const meta = PREDLAGAC_META[id];
+              const active = predlagac === id;
+              return (
+                <button
+                  key={id}
+                  className={`prb-chip bo-chip ${active ? 'is-active' : ''}`}
+                  style={active ? { background: meta.color, borderColor: meta.color } : undefined}
+                  onClick={() => setParam('predlagac', active ? null : id)}
+                  title={data?.predlagaci[id]}
+                >
+                  <span className="bo-dot" style={{ background: active ? '#fff' : meta.color }} />
+                  {meta.short}
+                  <span className="bo-chip-count">{counts[id]}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {error && <div className="ms-error">{error}</div>}
+
+          {data && (
+            <div className="bo-summary">
+              <span>
+                <strong>{visible.length}</strong> od {data.mesta.length} biračkih mesta
+                {memberFilterOn && (
+                  <>
+                    {' · '}
+                    <strong>{matchCount}</strong> {matchCount === 1 ? 'član' : 'članova'} odgovara filteru
+                  </>
+                )}
+              </span>
+              <span className="bo-summary-sep" />
+              <span>
+                Predsednici odbora:{' '}
+                {PREDLAGAC_ORDER.filter((id) => presidents[id] > 0).map((id, i) => (
+                  <span key={id}>
+                    {i > 0 && ', '}
+                    <strong style={{ color: PREDLAGAC_META[id].color }}>{presidents[id]}</strong>{' '}
+                    {PREDLAGAC_META[id].short}
+                  </span>
+                ))}
+              </span>
+            </div>
           )}
         </div>
-
-        <div className="bo-chips" role="group" aria-label="Predlagač">
-          <button
-            className={`prb-chip ${!predlagac ? 'is-active' : ''}`}
-            onClick={() => setParam('predlagac', null)}
-          >
-            Svi predlagači
-          </button>
-          {PREDLAGAC_ORDER.map((id) => {
-            const meta = PREDLAGAC_META[id];
-            const active = predlagac === id;
-            return (
-              <button
-                key={id}
-                className={`prb-chip bo-chip ${active ? 'is-active' : ''}`}
-                style={active ? { background: meta.color, borderColor: meta.color } : undefined}
-                onClick={() => setParam('predlagac', active ? null : id)}
-                title={data?.predlagaci[id]}
-              >
-                <span className="bo-dot" style={{ background: active ? '#fff' : meta.color }} />
-                {meta.short}
-                <span className="bo-chip-count">{counts[id]}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {error && <div className="ms-error">{error}</div>}
-
-        {data && (
-          <div className="bo-summary">
-            <span>
-              <strong>{visible.length}</strong> od {data.mesta.length} biračkih mesta
-            </span>
-            <span className="bo-summary-sep" />
-            <span>
-              Predsednici odbora:{' '}
-              {PREDLAGAC_ORDER.filter((id) => presidents[id] > 0).map((id, i) => (
-                <span key={id}>
-                  {i > 0 && ', '}
-                  <strong style={{ color: PREDLAGAC_META[id].color }}>{presidents[id]}</strong>{' '}
-                  {PREDLAGAC_META[id].short}
-                </span>
-              ))}
-            </span>
-          </div>
-        )}
 
         <div className="bo-layout">
           <div className="bo-map-col" ref={mapRef}>

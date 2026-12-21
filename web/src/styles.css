@@ -7701,18 +7701,44 @@ button { font-family: inherit; }
   color: var(--gold-2);
   margin-bottom: 8px;
 }
+/* Sticky blok: filteri + čipovi + sažetak ostaju ispod navigacije pri skrolu.
+   Visinu meri ResizeObserver u --bo-sticky-h (na .page-bo), pa se sticky mapa
+   i scroll-margin kartica računaju ispod njega. z-index: iznad Leaflet panela
+   (do 700), ispod .topnav (1000). Pozadina se proteže preko cele širine. */
+.bo-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 900;
+  background: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--paper);
+  clip-path: inset(0 -100vmax -12px);
+  padding: 12px 0 2px;
+  margin-bottom: 18px;
+  border-top: 1px solid var(--line);
+}
+.bo-sticky::after {
+  content: '';
+  position: absolute;
+  left: -100vmax;
+  right: -100vmax;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  box-shadow: 0 6px 12px rgba(29, 53, 87, 0.07);
+}
 .bo-filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
   align-items: flex-end;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .bo-filter-grow { flex: 1; min-width: 220px; }
 .bo-filter-grow .ms-field-input { width: 100%; }
 .bo-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   background: none;
   border: 1px solid var(--line-2);
   color: var(--ink-2);
@@ -7721,7 +7747,8 @@ button { font-family: inherit; }
   cursor: pointer;
 }
 .bo-clear:hover { border-color: var(--navy); color: var(--navy); }
-.bo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.bo-clear-x { font-size: 12px; line-height: 1; }
+.bo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .bo-chip { display: inline-flex; align-items: center; gap: 7px; }
 .bo-chip-count {
   font-variant-numeric: tabular-nums;
@@ -7736,7 +7763,7 @@ button { font-family: inherit; }
   gap: 8px 14px;
   font-size: 13px;
   color: var(--ink-2);
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 .bo-summary strong { color: var(--navy); }
 .bo-summary-sep { width: 1px; height: 14px; background: var(--line-2); }
@@ -7749,15 +7776,16 @@ button { font-family: inherit; }
 }
 .bo-map-col {
   position: sticky;
-  top: calc(var(--nav-h) + 16px);
+  top: calc(var(--nav-h) + var(--bo-sticky-h, 0px) + 12px);
+  scroll-margin-top: calc(var(--nav-h) + var(--bo-sticky-h, 0px) + 12px);
   order: 2;
 }
 .bo-list { display: flex; flex-direction: column; gap: 14px; order: 1; min-width: 0; }
 /* Visinu nosi wrapper — globalni .leaflet-canvas je absolute/inset:0. */
 .bo-map-wrap {
   position: relative;
-  height: calc(100vh - var(--nav-h) - 110px);
-  min-height: 380px;
+  height: calc(100vh - var(--nav-h) - var(--bo-sticky-h, 0px) - 64px);
+  min-height: 320px;
   max-height: 760px;
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
@@ -7826,7 +7854,7 @@ button { font-family: inherit; }
   border-radius: var(--radius);
   padding: 16px 18px 12px;
   box-shadow: 0 1px 0 rgba(29, 53, 87, 0.04);
-  scroll-margin-top: calc(var(--nav-h) + 16px);
+  scroll-margin-top: calc(var(--nav-h) + var(--bo-sticky-h, 0px) + 12px);
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .bo-card.is-selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(194, 155, 71, 0.35); }
@@ -7951,6 +7979,28 @@ button { font-family: inherit; }
   .bo-layout { grid-template-columns: 1fr; }
   .bo-map-col { position: static; order: 0; }
   .bo-map-wrap { height: 340px; min-height: 0; }
+}
+@media (max-width: 720px) {
+  /* Na telefonu sticky blok mora biti nizak: bez labela, jedan red polja,
+     čipovi u jednom redu sa horizontalnim skrolom. */
+  .bo-sticky { padding-top: 8px; margin-bottom: 14px; }
+  .bo-filter-bar { flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+  .bo-filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bo-filter-place { flex: 0 0 38%; min-width: 0; }
+  .bo-filter-place .ms-field-input { min-width: 0; width: 100%; }
+  .bo-filter-grow { min-width: 0; }
+  .bo-clear { padding: 9px 11px; }
+  .bo-clear-text { display: none; }
+  .bo-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px 8px;
+    padding: 0 16px;
+  }
+  .bo-chips::-webkit-scrollbar { display: none; }
+  .bo-summary { font-size: 12px; gap: 2px 10px; margin-bottom: 8px; }
+  .bo-summary-sep { display: none; }
 }
 @media (max-width: 560px) {
   .bo-row { grid-template-columns: 1fr auto; row-gap: 2px; }
