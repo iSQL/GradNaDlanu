@@ -7828,6 +7828,10 @@ button { font-family: inherit; }
 /* Visinu nosi wrapper — globalni .leaflet-canvas je absolute/inset:0. */
 .bo-map-wrap {
   position: relative;
+  /* Sopstveni stacking context: Leaflet kontrole (z-index 1000) i paneli
+     (do 700) ostaju unutar mape i ne prelaze preko sticky filtera (900). */
+  isolation: isolate;
+  z-index: 0;
   height: calc(100vh - var(--nav-h) - var(--bo-sticky-h, 0px) - 64px);
   min-height: 320px;
   max-height: 760px;
