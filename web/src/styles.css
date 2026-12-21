@@ -7705,6 +7705,10 @@ button { font-family: inherit; }
    Visinu meri ResizeObserver u --bo-sticky-h (na .page-bo), pa se sticky mapa
    i scroll-margin kartica računaju ispod njega. z-index: iznad Leaflet panela
    (do 700), ispod .topnav (1000). Pozadina se proteže preko cele širine. */
+/* Prekidač opština (Žabari / Velika Plana) ispod podnaslova. */
+.bo-opstine { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.bo-opstine .prb-chip { text-decoration: none; }
+
 /* Pozadina i linija sticky bloka namerno izlaze van ekrana (puna širina);
    overflow-x: clip ih seče bez pravljenja scroll kontejnera (sticky radi),
    inače telefon vidi stranicu širu od ekrana i umanji ceo prikaz. */

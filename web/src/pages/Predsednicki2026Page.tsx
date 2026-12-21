@@ -1,12 +1,15 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
+  OPSTINE,
+  OPSTINE_ORDER,
   PREDLAGAC_META,
   PREDLAGAC_ORDER,
   fold,
   loadPredsednicki2026,
   type BirackoMesto,
   type ClanOdbora,
+  type OpstinaId,
   type PredlagacId,
   type Predsednicki2026Data,
 } from '../lib/predsednicki2026';
@@ -32,6 +35,19 @@ function isPredlagac(v: string | null): v is PredlagacId {
   return !!v && (PREDLAGAC_ORDER as string[]).includes(v);
 }
 
+/** Padež uz broj: 1 član, 2-4 člana, 5+ članova (21 član, 12 članova…). */
+function clanova(n: number): string {
+  const d = n % 10;
+  const dd = n % 100;
+  if (d === 1 && dd !== 11) return 'član';
+  if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return 'člana';
+  return 'članova';
+}
+
+function emptyCounts(): Record<PredlagacId, number> {
+  return Object.fromEntries(PREDLAGAC_ORDER.map((id) => [id, 0])) as Record<PredlagacId, number>;
+}
+
 function PredlagacTag({ id }: { id: PredlagacId }) {
   const meta = PREDLAGAC_META[id];
   return (
@@ -52,7 +68,8 @@ function ClanRow({ c, match, dimmed }: { c: ClanOdbora; match: boolean; dimmed: 
   );
 }
 
-export function Predsednicki2026Page() {
+export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaId }) {
+  const opstina = OPSTINE[opstinaId];
   const [data, setData] = useState<Predsednicki2026Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [params, setParams] = useSearchParams();
@@ -82,11 +99,11 @@ export function Predsednicki2026Page() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Birački odbori, Predsednički izbori 2026 · zabari.net';
-    loadPredsednicki2026()
+    document.title = `Birački odbori ${opstina.naziv}, Predsednički izbori 2026 · zabari.net`;
+    loadPredsednicki2026(opstina)
       .then(setData)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
+  }, [opstina]);
 
   const setParam = (key: string, value: string | null) => {
     setParams(
@@ -142,14 +159,14 @@ export function Predsednicki2026Page() {
 
   // Broj imenovanih po predlagaču u vidljivim BM-ovima (bez upražnjenih mesta).
   const counts = useMemo(() => {
-    const c: Record<PredlagacId, number> = { sl: 0, av: 0, nou: 0, dacic: 0, saicic: 0 };
+    const c = emptyCounts();
     const scope = data?.mesta.filter((m) => !naselje || m.naselje === naselje) ?? [];
     for (const m of scope) for (const x of [...m.stalni, ...m.prosireni]) if (x.ime) c[x.predlagac]++;
     return c;
   }, [data, naselje]);
 
   const presidents = useMemo(() => {
-    const c: Record<PredlagacId, number> = { sl: 0, av: 0, nou: 0, dacic: 0, saicic: 0 };
+    const c = emptyCounts();
     for (const m of visible) {
       const p = m.stalni.find((x) => x.uloga === 'Predsednik');
       if (p) c[p.predlagac]++;
@@ -169,6 +186,9 @@ export function Predsednicki2026Page() {
     }
   };
 
+  // Samo predlagači koji postoje u ovoj opštini.
+  const predlagaci = data ? PREDLAGAC_ORDER.filter((id) => data.predlagaci[id]) : [];
+
   const clearAll = () => setParams(new URLSearchParams(), { replace: true });
   const anyFilter = !!naselje || !!q || !!predlagac;
 
@@ -177,12 +197,24 @@ export function Predsednicki2026Page() {
       <div className="page-shell bo-shell">
         <header className="page-head">
           <div className="bo-eyebrow">Izbori za predsednika Republike · 27. decembar 2026.</div>
-          <h1>Birački odbori u opštini Žabari</h1>
+          <h1>Birački odbori u opštini {opstina.naziv}</h1>
           <p className="page-sub">
             Ko je imenovan na kom biračkom mestu i na čiji predlog, stalni i prošireni sastav
-            svih {data ? data.mesta.length : 37} biračkih mesta, prema rešenjima Izborne komisije
-            opštine Žabari od 16. decembra 2026.
+            {data ? ` svih ${data.mesta.length} biračkih mesta` : ' svih biračkih mesta'}, prema rešenjima{' '}
+            {opstina.organGen} od 16. decembra 2026.
           </p>
+          <nav className="bo-opstine" aria-label="Opština">
+            {OPSTINE_ORDER.map((id) => (
+              <Link
+                key={id}
+                to={OPSTINE[id].path}
+                className={`prb-chip ${id === opstinaId ? 'is-active' : ''}`}
+                aria-current={id === opstinaId ? 'page' : undefined}
+              >
+                {OPSTINE[id].naziv}
+              </Link>
+            ))}
+          </nav>
         </header>
 
         <div className="bo-sticky" ref={stickyRef}>
@@ -227,7 +259,7 @@ export function Predsednicki2026Page() {
             >
               Svi predlagači
             </button>
-            {PREDLAGAC_ORDER.map((id) => {
+            {predlagaci.map((id) => {
               const meta = PREDLAGAC_META[id];
               const active = predlagac === id;
               return (
@@ -255,14 +287,14 @@ export function Predsednicki2026Page() {
                 {memberFilterOn && (
                   <>
                     {' · '}
-                    <strong>{matchCount}</strong> {matchCount === 1 ? 'član' : 'članova'} odgovara filteru
+                    <strong>{matchCount}</strong> {clanova(matchCount)} odgovara filteru
                   </>
                 )}
               </span>
               <span className="bo-summary-sep" />
               <span>
                 Predsednici odbora:{' '}
-                {PREDLAGAC_ORDER.filter((id) => presidents[id] > 0).map((id, i) => (
+                {predlagaci.filter((id) => presidents[id] > 0).map((id, i) => (
                   <span key={id}>
                     {i > 0 && ', '}
                     <strong style={{ color: PREDLAGAC_META[id].color }}>{presidents[id]}</strong>{' '}
@@ -279,7 +311,13 @@ export function Predsednicki2026Page() {
             <div className="bo-map-wrap">
               <Suspense fallback={<div className="prb-map-loading">Učitavanje mape…</div>}>
                 {data && (
-                  <BirackaMestaMap mesta={visible} selected={selected} onSelect={selectFromMap} />
+                  <BirackaMestaMap
+                    mesta={visible}
+                    selected={selected}
+                    onSelect={selectFromMap}
+                    center={opstina.center}
+                    zoom={opstina.zoom}
+                  />
                 )}
               </Suspense>
             </div>
@@ -312,7 +350,10 @@ export function Predsednicki2026Page() {
                     <div className="bo-card-meta">
                       {m.naselje} · {m.adresa}
                       {m.preciznost === 'priblizno' && (
-                        <span className="bo-approx" title="U adresnom registru postoji samo kućni broj bez slovnog dodatka">
+                        <span
+                          className="bo-approx"
+                          title={m.napomenaLokacije ?? 'U adresnom registru postoji samo kućni broj bez slovnog dodatka'}
+                        >
                           lokacija približna
                         </span>
                       )}

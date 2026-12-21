@@ -1,10 +1,10 @@
-// Birački odbori za izbore za predsednika Republike 2026 (opština Žabari).
-// Podaci žive u web/public/data/predsednicki2026.json, generisani iz rešenja
-// Izborne komisije opštine Žabari objavljenih na sajtu RIK-a (OCR + ručna
-// provera sumnjivih imena), sa koordinatama iz OSM adresnog registra.
-// Statički fajl (ne API) jer je skup zamrznut; fetch ga drži van glavnog bundle-a.
+// Birački odbori za izbore za predsednika Republike 2026, po opštinama
+// (Žabari, Velika Plana). Podaci žive u web/public/data/predsednicki2026*.json,
+// generisani iz rešenja opštinskih izbornih komisija objavljenih na sajtu RIK-a
+// (OCR + ručna provera sumnjivih imena), sa koordinatama iz OSM adresnog registra.
+// Statički fajlovi (ne API) jer je skup zamrznut; fetch ih drži van glavnog bundle-a.
 
-export type PredlagacId = 'sl' | 'av' | 'nou' | 'dacic' | 'saicic';
+export type PredlagacId = 'sl' | 'av' | 'nou' | 'dacic' | 'saicic' | 'karic';
 
 export interface ClanOdbora {
   uloga: string;
@@ -22,6 +22,8 @@ export interface BirackoMesto {
   lng: number;
   /** 'adresa' = tačan kućni broj iz OSM-a; 'priblizno' = isti broj bez slovnog dodatka. */
   preciznost: 'adresa' | 'priblizno';
+  /** Zašto je lokacija približna (prikazuje se kao tooltip). */
+  napomenaLokacije?: string;
   stalni: ClanOdbora[];
   prosireni: ClanOdbora[];
   resenja: { stalni: string; prosireni: string };
@@ -36,11 +38,12 @@ export interface Predsednicki2026Data {
     izvor: string;
     napomena: string;
   };
-  predlagaci: Record<PredlagacId, string>;
+  /** Samo predlagači koji postoje u toj opštini. */
+  predlagaci: Partial<Record<PredlagacId, string>>;
   mesta: BirackoMesto[];
 }
 
-export const PREDLAGAC_ORDER: PredlagacId[] = ['sl', 'av', 'nou', 'dacic', 'saicic'];
+export const PREDLAGAC_ORDER: PredlagacId[] = ['sl', 'av', 'nou', 'dacic', 'saicic', 'karic'];
 
 /** Kratke oznake i boje iz palete sajta (neutralne, ne stranačke boje). */
 export const PREDLAGAC_META: Record<PredlagacId, { short: string; color: string }> = {
@@ -49,10 +52,49 @@ export const PREDLAGAC_META: Record<PredlagacId, { short: string; color: string 
   nou: { short: 'Načelnik OU', color: '#8A8072' },
   dacic: { short: 'Predlagač I. Dačića', color: '#C29B47' },
   saicic: { short: 'Predlagač R. Saičića', color: '#6B8E5A' },
+  karic: { short: 'Predlagač B. Karića', color: '#7B5E8C' },
 };
 
-export function loadPredsednicki2026(): Promise<Predsednicki2026Data> {
-  return fetch('/data/predsednicki2026.json').then((r) => {
+export type OpstinaId = 'zabari' | 'velikaPlana';
+
+export interface OpstinaConfig {
+  id: OpstinaId;
+  /** Ruta stranice. */
+  path: string;
+  naziv: string;
+  /** Organ u genitivu, za rečenicu "prema rešenjima …". */
+  organGen: string;
+  dataUrl: string;
+  /** Početni centar i zoom mape, pre nego što se uklopi u biračka mesta. */
+  center: [number, number];
+  zoom: number;
+}
+
+export const OPSTINE: Record<OpstinaId, OpstinaConfig> = {
+  zabari: {
+    id: 'zabari',
+    path: '/predsednicki2026',
+    naziv: 'Žabari',
+    organGen: 'Izborne komisije opštine Žabari',
+    dataUrl: '/data/predsednicki2026.json',
+    center: [44.39, 21.235],
+    zoom: 11,
+  },
+  velikaPlana: {
+    id: 'velikaPlana',
+    path: '/predsednicki2026VP',
+    naziv: 'Velika Plana',
+    organGen: 'Opštinske izborne komisije opštine Velika Plana',
+    dataUrl: '/data/predsednicki2026-velika-plana.json',
+    center: [44.34, 21.06],
+    zoom: 11,
+  },
+};
+
+export const OPSTINE_ORDER: OpstinaId[] = ['zabari', 'velikaPlana'];
+
+export function loadPredsednicki2026(opstina: OpstinaConfig): Promise<Predsednicki2026Data> {
+  return fetch(opstina.dataUrl).then((r) => {
     if (!r.ok) throw new Error(`Greška ${r.status} pri učitavanju podataka`);
     return r.json() as Promise<Predsednicki2026Data>;
   });

@@ -4,7 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { BirackoMesto } from '../lib/predsednicki2026';
 
-// Leaflet za /predsednicki2026, lazy-importovan sa stranice da lista ostane
+// Leaflet za /predsednicki2026 i /predsednicki2026VP, lazy-importovan sa stranice da lista ostane
 // bez Leaflet-a u glavnom chunk-u (isti obrazac kao ProblemsMap/BiseriMap).
 //
 // Grupisanje pinova (bez markercluster zavisnosti):
@@ -41,12 +41,14 @@ function centroid(mesta: BirackoMesto[]): [number, number] {
 }
 
 /** Pohlepno spajanje stavki koje bi se na ekranu preklopile (na datom zoomu). */
-function mergeByScreen(map: L.Map, zoom: number, seeds: Seed[], px: number, prefix: string): Cluster[] {
+type Overlaps = (a: L.Point, aMesta: BirackoMesto[], b: L.Point, bMesta: BirackoMesto[]) => boolean;
+
+function mergeByScreen(map: L.Map, zoom: number, seeds: Seed[], overlaps: Overlaps, prefix: string): Cluster[] {
   const acc: { mesta: BirackoMesto[]; naselja?: string[]; p: L.Point; w: number }[] = [];
   const sorted = seeds.slice().sort((a, b) => a.mesta[0].broj - b.mesta[0].broj);
   for (const s of sorted) {
     const p = map.project([s.lat, s.lng], zoom);
-    const hit = acc.find((c) => c.p.distanceTo(p) < px);
+    const hit = acc.find((c) => overlaps(c.p, c.mesta, p, s.mesta));
     const w = s.mesta.length;
     if (hit) {
       // Težište (ponderisano brojem BM-ova) da grupa stoji između članova.
@@ -70,15 +72,25 @@ function villageClusters(map: L.Map, zoom: number, mesta: BirackoMesto[]): Clust
     const [lat, lng] = centroid(ms);
     return { mesta: ms, naselja: [naselje], lat, lng };
   });
-  return mergeByScreen(map, zoom, seeds, VILLAGE_MERGE_PX, 'v');
+  return mergeByScreen(map, zoom, seeds, (a, _am, b) => a.distanceTo(b) < VILLAGE_MERGE_PX, 'v');
 }
 
 function pointClusters(map: L.Map, zoom: number, mesta: BirackoMesto[]): Cluster[] {
-  return mergeByScreen(map, zoom, mesta.map((m) => ({ mesta: [m], lat: m.lat, lng: m.lng })), MERGE_PX, 'p');
+  // Pinovi su široki koliko im je natpis ("20 · 22 · 24"), pa se preklapanje
+  // gleda po pravougaonicima, ne samo po razmaku centara.
+  const overlaps: Overlaps = (a, am, b, bm) =>
+    a.distanceTo(b) < MERGE_PX ||
+    (Math.abs(a.y - b.y) < PIN_H + 4 && Math.abs(a.x - b.x) < (pinWidth(am) + pinWidth(bm)) / 2 + 6);
+  return mergeByScreen(map, zoom, mesta.map((m) => ({ mesta: [m], lat: m.lat, lng: m.lng })), overlaps, 'p');
 }
 
 function numbersLabel(mesta: BirackoMesto[]): string {
   return mesta.map((m) => m.broj).join(' · ');
+}
+
+const PIN_H = 30;
+function pinWidth(mesta: BirackoMesto[]): number {
+  return Math.max(30, 14 + numbersLabel(mesta).length * 8);
 }
 
 function pinIcon(c: Cluster, selected: boolean): L.DivIcon {
@@ -95,12 +107,12 @@ function pinIcon(c: Cluster, selected: boolean): L.DivIcon {
   }
   const approx = c.mesta.every((m) => m.preciznost === 'priblizno');
   const label = numbersLabel(c.mesta);
-  const w = Math.max(30, 14 + label.length * 8);
+  const w = pinWidth(c.mesta);
   const cls = ['bo-pin', selected ? 'is-selected' : '', approx ? 'is-approx' : '', c.mesta.length > 1 ? 'is-multi' : ''].join(' ');
   return L.divIcon({
     className: 'leaflet-pin-icon',
     html: `<div class="${cls}" style="min-width:${w}px"><span>${label}</span></div>`,
-    iconSize: [w, 30],
+    iconSize: [w, PIN_H],
     iconAnchor: [w / 2, 36],
   });
 }
@@ -151,9 +163,15 @@ function Pins({
   const [zoom, setZoom] = useState(() => map.getZoom());
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
 
+  // Grupa po naselju ima smisla samo kad je prikazano više naselja; za jedno
+  // (filter "Mesto") pinovi se uvek grupišu po blizini na ekranu.
+  const multiVillage = useMemo(() => new Set(mesta.map((m) => m.naselje)).size > 1, [mesta]);
   const clusters = useMemo(
-    () => (zoom < VILLAGE_ZOOM ? villageClusters(map, zoom, mesta) : pointClusters(map, zoom, mesta)),
-    [mesta, zoom, map],
+    () =>
+      zoom < VILLAGE_ZOOM && multiVillage
+        ? villageClusters(map, zoom, mesta)
+        : pointClusters(map, zoom, mesta),
+    [mesta, zoom, map, multiVillage],
   );
 
   const onClusterClick = (c: Cluster) => {
@@ -194,7 +212,7 @@ function Pins({
               ))}
               {c.mesta.length > 1 && <div className="bo-tip-addr">Kliknite da uvećate.</div>}
               {c.mesta.length === 1 && c.mesta[0].preciznost === 'priblizno' && (
-                <div className="bo-tip-addr">Lokacija je približna.</div>
+                <div className="bo-tip-addr">{c.mesta[0].napomenaLokacije ?? 'Lokacija je približna.'}</div>
               )}
             </Tooltip>
           </Marker>
@@ -208,15 +226,19 @@ export function BirackaMestaMap({
   mesta,
   selected,
   onSelect,
+  center,
+  zoom,
 }: {
   mesta: BirackoMesto[];
   selected: BirackoMesto | null;
   onSelect: (m: BirackoMesto) => void;
+  center: [number, number];
+  zoom: number;
 }) {
   return (
     <MapContainer
-      center={[44.39, 21.235]}
-      zoom={11}
+      center={center}
+      zoom={zoom}
       zoomControl={false}
       scrollWheelZoom={false}
       className="leaflet-canvas"
