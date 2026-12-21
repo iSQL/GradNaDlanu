@@ -15,7 +15,7 @@ const BirackaMestaMap = lazy(() =>
   import('../components/BirackaMestaMap').then((m) => ({ default: m.BirackaMestaMap })),
 );
 
-/** Google Maps "directions" link — na telefonu otvara aplikaciju, na računaru web. */
+/** Google Maps "directions" link, na telefonu otvara aplikaciju, na računaru web. */
 function googleMapsNavUrl(m: BirackoMesto): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lng}&travelmode=driving`;
 }
@@ -68,7 +68,7 @@ export function Predsednicki2026Page() {
   const pageRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
 
-  // Sticky blok filtera menja visinu (prelom čipova, mobilni) — izmerena visina
+  // Sticky blok filtera menja visinu (prelom čipova, mobilni), izmerena visina
   // ide u --bo-sticky-h da bi sticky mapa i scroll-margin kartica stali ispod njega.
   useEffect(() => {
     const el = stickyRef.current;
@@ -82,7 +82,7 @@ export function Predsednicki2026Page() {
   }, []);
 
   useEffect(() => {
-    document.title = 'Birački odbori – Predsednički izbori 2026 · zabari.net';
+    document.title = 'Birački odbori, Predsednički izbori 2026 · zabari.net';
     loadPredsednicki2026()
       .then(setData)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
@@ -163,7 +163,7 @@ export function Predsednicki2026Page() {
   };
   const showOnMap = (m: BirackoMesto) => {
     setParam('bm', String(m.broj));
-    // Na uskim ekranima mapa je iznad liste — skroluj do nje.
+    // Na uskim ekranima mapa je iznad liste, skroluj do nje.
     if (window.matchMedia('(max-width: 980px)').matches) {
       mapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -179,7 +179,7 @@ export function Predsednicki2026Page() {
           <div className="bo-eyebrow">Izbori za predsednika Republike · 27. decembar 2026.</div>
           <h1>Birački odbori u opštini Žabari</h1>
           <p className="page-sub">
-            Ko je imenovan na kom biračkom mestu i na čiji predlog — stalni i prošireni sastav
+            Ko je imenovan na kom biračkom mestu i na čiji predlog, stalni i prošireni sastav
             svih {data ? data.mesta.length : 37} biračkih mesta, prema rešenjima Izborne komisije
             opštine Žabari od 16. decembra 2026.
           </p>
@@ -359,10 +359,10 @@ export function Predsednicki2026Page() {
 
                 <footer className="bo-card-foot">
                   <a href={m.resenja.stalni} target="_blank" rel="noopener noreferrer">
-                    Rešenje – stalni sastav (PDF)
+                    Rešenje, stalni sastav (PDF)
                   </a>
                   <a href={m.resenja.prosireni} target="_blank" rel="noopener noreferrer">
-                    Rešenje – prošireni sastav (PDF)
+                    Rešenje, prošireni sastav (PDF)
                   </a>
                 </footer>
               </article>
@@ -374,7 +374,7 @@ export function Predsednicki2026Page() {
           <p className="bo-source">
             Izvor:{' '}
             <a href={data.meta.izvor} target="_blank" rel="noopener noreferrer">
-              Republička izborna komisija – Dokumenti izbornih komisija
+              Republička izborna komisija, Dokumenti izbornih komisija
             </a>
             . {data.meta.napomena}
           </p>

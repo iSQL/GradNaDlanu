@@ -1,6 +1,6 @@
 {
  "meta": {
-  "naslov": "Birački odbori – izbori za predsednika Republike 2026.",
+  "naslov": "Birački odbori, izbori za predsednika Republike 2026.",
   "datumIzbora": "2026-12-27",
   "datumResenja": "2026-12-16",
   "organ": "Izborna komisija opštine Žabari",
@@ -146,7 +146,7 @@
   },
   {
    "broj": 3,
-   "naziv": "OŠ „Heroj Rosa Trifunović“ – đačka kuhinja",
+   "naziv": "OŠ „Heroj Rosa Trifunović“, đačka kuhinja",
    "naselje": "Aleksandrovac",
    "adresa": "ul. Kralja Aleksandra Obrenovića br. 101",
    "lat": 44.448031,
@@ -565,7 +565,7 @@
   },
   {
    "broj": 10,
-   "naziv": "OŠ „Heroj Rosa Trifunović“ – učionica br. 1",
+   "naziv": "OŠ „Heroj Rosa Trifunović“, učionica br. 1",
    "naselje": "Vlaški Do",
    "adresa": "ul. Kralja Petra I br. 92",
    "lat": 44.481228,
@@ -617,7 +617,7 @@
   },
   {
    "broj": 11,
-   "naziv": "OŠ „Heroj Rosa Trifunović“ – učionica br. 2",
+   "naziv": "OŠ „Heroj Rosa Trifunović“, učionica br. 2",
    "naselje": "Vlaški Do",
    "adresa": "ul. Kralja Petra br. 92",
    "lat": 44.481228,
@@ -721,7 +721,7 @@
   },
   {
    "broj": 13,
-   "naziv": "„Točka“ – lokal u kući Ćatić Dragoša",
+   "naziv": "„Točka“, lokal u kući Ćatić Dragoša",
    "naselje": "Vlaški Do",
    "adresa": "ul. Carigradski put br. 10",
    "lat": 44.486804,
@@ -825,7 +825,7 @@
   },
   {
    "broj": 15,
-   "naziv": "Republička uprava javnih prihoda – ekspozitura Žabari",
+   "naziv": "Republička uprava javnih prihoda, ekspozitura Žabari",
    "naselje": "Žabari",
    "adresa": "ul. Kneza Miloša br. 76",
    "lat": 44.35561,
@@ -1100,7 +1100,7 @@
   },
   {
    "broj": 20,
-   "naziv": "MZ „Mirijevo“ – restoran",
+   "naziv": "MZ „Mirijevo“, restoran",
    "naselje": "Mirijevo",
    "adresa": "ul. Petrovdanska br. 42A",
    "lat": 44.43909,
@@ -1162,7 +1162,7 @@
   },
   {
    "broj": 21,
-   "naziv": "OŠ „Heroj Rosa Trifunović“ – đačka kuhinja",
+   "naziv": "OŠ „Heroj Rosa Trifunović“, đačka kuhinja",
    "naselje": "Oreovica",
    "adresa": "ul. Kralja Petra Karađorđevića br. 64A",
    "lat": 44.426684,

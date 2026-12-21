@@ -4,7 +4,7 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import type { BirackoMesto } from '../lib/predsednicki2026';
 
-// Leaflet za /predsednicki2026 — lazy-importovan sa stranice da lista ostane
+// Leaflet za /predsednicki2026, lazy-importovan sa stranice da lista ostane
 // bez Leaflet-a u glavnom chunk-u (isti obrazac kao ProblemsMap/BiseriMap).
 //
 // Grupisanje pinova (bez markercluster zavisnosti):
@@ -165,7 +165,7 @@ function Pins({
       return;
     }
     const b = L.latLngBounds(c.mesta.map((m) => [m.lat, m.lng] as [number, number]));
-    // Za grupu po naselju — uklopi naselje; za preklopljene pinove — zumiraj
+    // Za grupu po naselju, uklopi naselje; za preklopljene pinove, zumiraj
     // bar dva nivoa da se razdvoje.
     const target = Math.max(map.getBoundsZoom(b, false, L.point(80, 80)), zoom + (c.naselja ? 1 : 2));
     map.flyTo(b.getCenter(), Math.min(target, 18), { duration: 0.6 });
@@ -188,7 +188,7 @@ function Pins({
               {c.naselja && <div className="bo-tip-title">{c.naselja.join(', ')}</div>}
               {c.mesta.map((m) => (
                 <div key={m.broj}>
-                  <strong>BM {m.broj}</strong> – {m.naziv}
+                  <strong>BM {m.broj}</strong>, {m.naziv}
                   {!c.naselja && <span className="bo-tip-addr"> · {m.adresa}</span>}
                 </div>
               ))}
@@ -223,7 +223,7 @@ export function BirackaMestaMap({
     >
       <TileLayer
         url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-        attribution="Tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+        attribution="Tiles © Esri, Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
         maxZoom={19}
       />
       <TileLayer

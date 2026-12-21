@@ -1,5 +1,5 @@
 // Birački odbori za izbore za predsednika Republike 2026 (opština Žabari).
-// Podaci žive u web/public/data/predsednicki2026.json — generisani iz rešenja
+// Podaci žive u web/public/data/predsednicki2026.json, generisani iz rešenja
 // Izborne komisije opštine Žabari objavljenih na sajtu RIK-a (OCR + ručna
 // provera sumnjivih imena), sa koordinatama iz OSM adresnog registra.
 // Statički fajl (ne API) jer je skup zamrznut; fetch ga drži van glavnog bundle-a.
