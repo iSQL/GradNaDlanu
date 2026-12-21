@@ -182,7 +182,7 @@ export function App() {
             <div className="foot-col">
               <h4>Naši projekti</h4>
               <div className="foot-links">
-                <a href="https://ink.zabari.net" target="_blank" rel="noopener noreferrer">
+                <a href="https://igranaklik.com" target="_blank" rel="noopener noreferrer">
                   🎮 Igra na klik - Kvizovi i ostale društvene igre za do 15 igrača
                 </a>
                 <a
