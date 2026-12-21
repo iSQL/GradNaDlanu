@@ -32,6 +32,7 @@ import { PrijaviProblemPage } from './pages/PrijaviProblemPage';
 import { ProblemDetailPage } from './pages/ProblemDetailPage';
 import { MajstoriPage } from './pages/MajstoriPage';
 import { MajstorDashboard } from './pages/MajstorDashboard';
+import { Predsednicki2026Page } from './pages/Predsednicki2026Page';
 
 export const router = createBrowserRouter([
   {
@@ -53,6 +54,7 @@ export const router = createBrowserRouter([
       { path: 'problemi/prijava', element: <PrijaviProblemPage /> },
       { path: 'problemi/:id', element: <ProblemDetailPage /> },
       { path: 'desavanja', element: <DesavanjaPage /> },
+      { path: 'predsednicki2026', element: <Predsednicki2026Page /> },
       { path: 'obavestenje/:slug', element: <NewsDetailPage /> },
       { path: 'dogadjaj/:id', element: <EventDetailPage /> },
       { path: 'dashboard', element: <DashboardPage /> },

@@ -1,0 +1,2168 @@
+{
+ "meta": {
+  "naslov": "Birački odbori – izbori za predsednika Republike 2026.",
+  "datumIzbora": "2026-12-27",
+  "datumResenja": "2026-12-16",
+  "organ": "Izborna komisija opštine Žabari",
+  "izvor": "https://www.rik.parlament.gov.rs/dokumenta/sr/41985",
+  "napomena": "Podaci su preuzeti iz rešenja objavljenih na sajtu RIK-a (skenirani dokumenti, pročitani OCR-om). Merodavna su originalna rešenja."
+ },
+ "predlagaci": {
+  "sl": "Poslanička grupa „Studentska lista“",
+  "av": "Poslanička grupa „Aleksandar Vučić – Srbija pobeđuje“",
+  "nou": "Načelnik Opštinske uprave Žabari",
+  "dacic": "Predlagač kandidata Ivice Dačića",
+  "saicic": "Predlagač kandidata Radomira Saičića"
+ },
+ "mesta": [
+  {
+   "broj": 1,
+   "naziv": "Mesna zajednica",
+   "naselje": "Aleksandrovac",
+   "adresa": "ul. Kralja Aleksandra Obrenovića br. 83",
+   "lat": 44.446544,
+   "lng": 21.213513,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Saša Stevanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Igor Čolić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Srećko Stojimirović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Sara Milak",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Zoran Perić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Marija Božović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Nebojša Dragojević",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Sima Grujić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Marko Milović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/818/1.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/614/1.PDF"
+   }
+  },
+  {
+   "broj": 2,
+   "naziv": "PTK „Jedinstvo“",
+   "naselje": "Aleksandrovac",
+   "adresa": "ul. Kralja Aleksandra Obrenovića br. 85",
+   "lat": 44.446772,
+   "lng": 21.213565,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Ivan Čolić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Dejan Kijac",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Marijana Čmerić Špajzer",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Stevan Milentijević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Ilija Radovanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Aleksandra Bogdanović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dejan Stojimirović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Saša Marjanović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Aleksandar Rašić",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Dragoslav Rajić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/869/2.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/656/2.PDF"
+   }
+  },
+  {
+   "broj": 3,
+   "naziv": "OŠ „Heroj Rosa Trifunović“ – đačka kuhinja",
+   "naselje": "Aleksandrovac",
+   "adresa": "ul. Kralja Aleksandra Obrenovića br. 101",
+   "lat": 44.448031,
+   "lng": 21.213741,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Živojin Savić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Slađana Stokić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Aleksandar Radović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Darko Ranković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Dejan Stanojević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Marija Ranković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Mirjana Stanišić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Slobodan Milojević",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Biljana Rajić",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Marija Rašić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/899/3.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/698/3.PDF"
+   }
+  },
+  {
+   "broj": 4,
+   "naziv": "OŠ „Heroj Rosa Trifunović“",
+   "naselje": "Aleksandrovac",
+   "adresa": "ul. Kralja Aleksandra Obrenovića br. 101",
+   "lat": 44.448031,
+   "lng": 21.213741,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Aida Rajković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Strahinja Radovanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Predrag Marinković",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Stanko Stanisavljević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Snežana Ranković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Sanja Marjanović",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Radiša Veličković",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Zoran Cvejić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Dimitrije Rašić",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Danica Vasiljević",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/920/4.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/731/4.PDF"
+   }
+  },
+  {
+   "broj": 5,
+   "naziv": "Mesna kancelarija",
+   "naselje": "Brzohode",
+   "adresa": "ul. Kneza Miloša br. 102",
+   "lat": 44.36378,
+   "lng": 21.280113,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Milica Jovanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Živorad Danilović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Marko Kokot",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Dragi Stanisavljević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Živomir Vićentijević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Danijel Miletić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Nemanja Kecojević",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Aleksa Mitov",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/935/5.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/755/5.PDF"
+   }
+  },
+  {
+   "broj": 6,
+   "naziv": "SUR „Brzohođanka“ (Pantina kafana)",
+   "naselje": "Brzohode",
+   "adresa": "ul. Kneza Miloša br. 74",
+   "lat": 44.366775,
+   "lng": 21.273667,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Silvana Stanisavljević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Zoran Životić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Zoran Stojšić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Katarina Perić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Srbislav Milićević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Jovan Jović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Goran Josić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Anđela Ivanović",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Bojana Stanković Ivan",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/962/6.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/788/6.PDF"
+   }
+  },
+  {
+   "broj": 7,
+   "naziv": "Dom kulture",
+   "naselje": "Viteževo",
+   "adresa": "ul. Stanina br. 46",
+   "lat": 44.296116,
+   "lng": 21.248304,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Saša Mihajlović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Mladen Krvavac",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Suzana Mihajlović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Vesna Krvavac",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Drakče Milenković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Zvezdan Tomić",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": null,
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Božica Pipović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/867/986/7.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/812/7.PDF"
+   }
+  },
+  {
+   "broj": 8,
+   "naziv": "Kuća Perić Dragiše i Vere",
+   "naselje": "Viteževo",
+   "adresa": "ul. Viteževačka br. 115",
+   "lat": 44.298831,
+   "lng": 21.261784,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Irena Popović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Drakče Stojković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dragana Perić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Julija Brkić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Tomislav Janošević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Natalija Brkić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Miodrag Janić",
+     "predlagac": "saicic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Vesna Janić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/007/8.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/827/8.PDF"
+   }
+  },
+  {
+   "broj": 9,
+   "naziv": "Kuća Jonić Vojislava",
+   "naselje": "Viteževo",
+   "adresa": "ul. Radnička br. 10",
+   "lat": 44.27876,
+   "lng": 21.257745,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Milovan Mitrović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Goran Paunović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Slobodan Grujić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Radiša Nikolić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Zoran Trajilović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Radiša Jonić",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dragomir Janić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/019/9.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/851/9.PDF"
+   }
+  },
+  {
+   "broj": 10,
+   "naziv": "OŠ „Heroj Rosa Trifunović“ – učionica br. 1",
+   "naselje": "Vlaški Do",
+   "adresa": "ul. Kralja Petra I br. 92",
+   "lat": 44.481228,
+   "lng": 21.211578,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Aleksandar Dojnov",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Periša Perić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Radiša Janković",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Siniša Lazić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Toplica Vukašinović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Goran Nikolić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Danijela Vukmirović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/046/10.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/872/10.PDF"
+   }
+  },
+  {
+   "broj": 11,
+   "naziv": "OŠ „Heroj Rosa Trifunović“ – učionica br. 2",
+   "naselje": "Vlaški Do",
+   "adresa": "ul. Kralja Petra br. 92",
+   "lat": 44.481228,
+   "lng": 21.211578,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Aleksandar Perić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Damir Đorđević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Živorad Mituljević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Miško Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Darko Mirković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Goran Milosavljević",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Mihajlo Buković",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/061/11.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/890/11.PDF"
+   }
+  },
+  {
+   "broj": 12,
+   "naziv": "Dom kulture",
+   "naselje": "Vlaški Do",
+   "adresa": "ul. Kralja Petra br. 156",
+   "lat": 44.486839,
+   "lng": 21.212108,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Luka Miljanić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Dragan Josić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Zoran Petrović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Filip Bojadžijevski",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Marina Mirković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Aleksandra Milićević",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Andrija Marinković",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/106/12.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/959/12.PDF"
+   }
+  },
+  {
+   "broj": 13,
+   "naziv": "„Točka“ – lokal u kući Ćatić Dragoša",
+   "naselje": "Vlaški Do",
+   "adresa": "ul. Carigradski put br. 10",
+   "lat": 44.486804,
+   "lng": 21.229095,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Nemanja Trujić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Miloš Nikodijević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Nikola Nestorović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Aleksandar Buričić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Nenad Milosavljević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Dragan Pantić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Radmila Nenadović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/127/13.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/870/998/13.PDF"
+   }
+  },
+  {
+   "broj": 14,
+   "naziv": "Autobuska stanica",
+   "naselje": "Žabari",
+   "adresa": "ul. Kneza Miloša br. 32",
+   "lat": 44.359421,
+   "lng": 21.215359,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Jugoslav Ilić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Aleksandra Kalinović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dejan Blagojević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Jelena Radenković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Silvana Ljubisavljević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Slavimir Branković",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Tijana Pavlović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/160/14.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/016/14.PDF"
+   }
+  },
+  {
+   "broj": 15,
+   "naziv": "Republička uprava javnih prihoda – ekspozitura Žabari",
+   "naselje": "Žabari",
+   "adresa": "ul. Kneza Miloša br. 76",
+   "lat": 44.35561,
+   "lng": 21.214404,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Boban Milošević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Saša Obradović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Zoran Janković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Sara Milošević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Zorica Colić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Dimitrije Janković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Nemanja Gobeljić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/181/15.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/034/15.PDF"
+   }
+  },
+  {
+   "broj": 16,
+   "naziv": "OŠ „Dude Jović“",
+   "naselje": "Žabari",
+   "adresa": "ul. Kneza Miloša br. 182",
+   "lat": 44.343609,
+   "lng": 21.213825,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Marko Milojković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Života Momčilović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Aleksandar Nikolić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Staša Piletić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Srđan Nestorović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Lazar Stojaković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Irina Radošević",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/202/16.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/055/16.PDF"
+   }
+  },
+  {
+   "broj": 17,
+   "naziv": "OŠ „Dude Jović“",
+   "naselje": "Žabari",
+   "adresa": "ul. Kneza Miloša br. 182",
+   "lat": 44.343609,
+   "lng": 21.213825,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Ružica Jevtić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Dragan Mladenović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dejan Milošević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Branko Uzelac",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Bojan Marisavljević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Saša Rajković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Luka Stojaković",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/223/17.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/103/17.PDF"
+   }
+  },
+  {
+   "broj": 18,
+   "naziv": "Dom kulture",
+   "naselje": "Kočetin",
+   "adresa": "ul. Vuka Karadžića br. 19",
+   "lat": 44.403904,
+   "lng": 21.303064,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Darijan Perić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Igor Jović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dejan Jovanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Goran Dmitrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Nelu Mađinca",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Slađan Grujić",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Miodrag Jevremović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Leka Ilić",
+     "predlagac": "dacic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/241/18.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/136/18.PDF"
+   }
+  },
+  {
+   "broj": 19,
+   "naziv": "Zdravstvena ambulanta",
+   "naselje": "Mirijevo",
+   "adresa": "ul. Petrovdanska br. 42B",
+   "lat": 44.43909,
+   "lng": 21.27726,
+   "preciznost": "priblizno",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Božidar Maksimović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Nebojša Paunović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Krsta Janković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Lazar Malenović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Rale Ilić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Jovan Pamučar",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Vasilije Dragojlović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Borivoje Aleksić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Katarina Bilinac",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/271/19.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/160/19.PDF"
+   }
+  },
+  {
+   "broj": 20,
+   "naziv": "MZ „Mirijevo“ – restoran",
+   "naselje": "Mirijevo",
+   "adresa": "ul. Petrovdanska br. 42A",
+   "lat": 44.43909,
+   "lng": 21.27726,
+   "preciznost": "priblizno",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Miroslav Stojadinović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Konstantin Petrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Snežana Opanković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Floarea Janković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Mikica Jenić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Danijela Božanić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dalibor Mitrović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Aleksandar Vojinović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Luka Nesterović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/301/20.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/187/20.PDF"
+   }
+  },
+  {
+   "broj": 21,
+   "naziv": "OŠ „Heroj Rosa Trifunović“ – đačka kuhinja",
+   "naselje": "Oreovica",
+   "adresa": "ul. Kralja Petra Karađorđevića br. 64A",
+   "lat": 44.426684,
+   "lng": 21.21017,
+   "preciznost": "priblizno",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Vladan Stojaković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Radiša Milovanović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Stevan Jović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Aleksandra Petrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Aleksandar Miloradović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Uroš Marković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Vesna Nešić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/361/21.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/211/21.PDF"
+   }
+  },
+  {
+   "broj": 22,
+   "naziv": "Dom kulture",
+   "naselje": "Oreovica",
+   "adresa": "ul. Kralja Petra I Karađorđevića br. 37",
+   "lat": 44.427243,
+   "lng": 21.209485,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Srđan Ristić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Nebojša Ivanović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dušan Živanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Igor Katanić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Novica Milosavljević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Nataša Vulićević",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Aleksandra Sarić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Nenad Sarić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Marija Vidović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/391/22.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/256/22.PDF"
+   }
+  },
+  {
+   "broj": 23,
+   "naziv": "OŠ „Heroj Rosa Trifunović“",
+   "naselje": "Polatna",
+   "adresa": "ul. Rose Trifunović br. 1",
+   "lat": 44.42052,
+   "lng": 21.24779,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Tihomir Životić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Bojan Todorović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Živorad Lazarević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Srećko Nikolić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Zvezdana Savić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Nikola Nikolić",
+     "predlagac": "nou"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Jovan Radivojević",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Nenad Strainović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Milica Savić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/424/23.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/310/23.PDF"
+   }
+  },
+  {
+   "broj": 24,
+   "naziv": "MZ „Gornja Livadica“",
+   "naselje": "Porodin",
+   "adresa": "ul. Sveti Sava br. 101",
+   "lat": 44.33962,
+   "lng": 21.216164,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Kiša Radić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Vesna Milanović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Momčilo Anđelković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Ana Đorđević-Petrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Ranka Kovarbašić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Jovan Petrović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dragan Aleksić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Dobrivoje Andrić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Ognjen Kovačević",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/451/24.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/328/24.PDF"
+   }
+  },
+  {
+   "broj": 25,
+   "naziv": "Kuća Kostić Zorana",
+   "naselje": "Porodin",
+   "adresa": "ul. Sveti Sava br. 82",
+   "lat": 44.334718,
+   "lng": 21.21861,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Dejan Penčić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Andreja Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Mateja Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Maria Kostić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Živorad Marjanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Miroslav Atanacković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dejan Škare",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/478/25.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/352/25.PDF"
+   }
+  },
+  {
+   "broj": 26,
+   "naziv": "OŠ „Dude Jović“",
+   "naselje": "Porodin",
+   "adresa": "Glavna ulica br. 69",
+   "lat": 44.32092,
+   "lng": 21.221376,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Smiljana Bogdanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Isidora Grujić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Miroslav Đorđević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Jovana Tomić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Dragiša Kitić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Violeta Bogdanović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Branislav Strainović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Milica Kovačević",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/502/26.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/385/26.PDF"
+   }
+  },
+  {
+   "broj": 27,
+   "naziv": "Mesna zajednica",
+   "naselje": "Porodin",
+   "adresa": "Glavna ulica br. 54",
+   "lat": 44.321283,
+   "lng": 21.222345,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Velizar Grujić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Slađana Avramović Lavro",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Emina Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Slavko Đorđević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Boban Nikolić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Slavica Ž Đurić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dragan Marković",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Milutin Marković",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Ana Ikonov",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/535/27.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/400/27.PDF"
+   }
+  },
+  {
+   "broj": 28,
+   "naziv": "Zdravstvena ambulanta",
+   "naselje": "Porodin",
+   "adresa": "Glavna ulica br. 24A",
+   "lat": 44.31812,
+   "lng": 21.222946,
+   "preciznost": "priblizno",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Anđelija Petrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Mihajlo Petrović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Živojin Milenković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Marko Tomić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Radiša Čičić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Saša Marković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Irena Janković",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Luka Mijailović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/559/28.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/412/28.PDF"
+   }
+  },
+  {
+   "broj": 29,
+   "naziv": "OŠ „Heroj Rosa Trifunović“",
+   "naselje": "Svinjarevo",
+   "adresa": "ul. 27. oktobra br. 41",
+   "lat": 44.447021,
+   "lng": 21.281042,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Nikola Todorović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Novica Vujčić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Dejan Jovanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Zdenka Stefanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Saša Paunović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Vojislav Petrović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Branislav Mitrović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Nenad Rajčić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Vladica Lukić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/580/29.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/433/29.PDF"
+   }
+  },
+  {
+   "broj": 30,
+   "naziv": "Dom kulture",
+   "naselje": "Sibnica",
+   "adresa": "ul. Patrijarha Pavla br. 12",
+   "lat": 44.403356,
+   "lng": 21.249304,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Dragan Vlajić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Boris Milovanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Martin Martinović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Draško Milojević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Dejan Jovanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Marko Ljubisavljević",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Ljiljana Mihajlović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Vladan Arsić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Maja Mijaljević",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/610/30.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/469/30.PDF"
+   }
+  },
+  {
+   "broj": 31,
+   "naziv": "Lokal Zvonka Blagojevića",
+   "naselje": "Simićevo",
+   "adresa": "ul. Sime Simića br. 147",
+   "lat": 44.395797,
+   "lng": 21.210929,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Matija Gvozden",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Zoran Janićijević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Slobodan Milivojević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Aleksandar Šneblić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Dušan Živanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Zoran Radojković",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Novica Simić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Slavica Bašeska",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Nemanja Čelić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/628/31.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/502/31.PDF"
+   }
+  },
+  {
+   "broj": 32,
+   "naziv": "OŠ „Dude Jović“",
+   "naselje": "Simićevo",
+   "adresa": "ul. Sime Simića br. 151",
+   "lat": 44.395991,
+   "lng": 21.210247,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Slađana Janković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Gordan Tuba",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Bojana Mitrović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Jasmina Stojiljković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Raša Živanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Ivana Krnjaić",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Dalibor Marković",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Nebojša Momčilović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Nenad Filipović",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/655/32.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/535/32.PDF"
+   }
+  },
+  {
+   "broj": 33,
+   "naziv": "Dom kulture",
+   "naselje": "Simićevo",
+   "adresa": "Sime Simića br. 158",
+   "lat": 44.397112,
+   "lng": 21.21134,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Veroljub Micić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Nikola Ružičić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Mladen Lukić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Katarina Kostić",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Daniel Glid",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Dragan Pantić",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Saša Perić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Srbobran Savić",
+     "predlagac": "dacic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/694/33.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/562/33.PDF"
+   }
+  },
+  {
+   "broj": 34,
+   "naziv": "Kuća Janković Rakice",
+   "naselje": "Simićevo",
+   "adresa": "ul. Sime Simića br. 269",
+   "lat": 44.406693,
+   "lng": 21.210899,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Milan Milojković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Novica Stepanović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Vesna Stepanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Ivana Dimitrijević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Živadin Novaković",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Marko Stevanović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Nenad Aranđelović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Boban Ignjatović",
+     "predlagac": "dacic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/718/34.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/577/34.PDF"
+   }
+  },
+  {
+   "broj": 35,
+   "naziv": "Dom kulture",
+   "naselje": "Tićevac",
+   "adresa": "ul. 27. oktobra br. 3",
+   "lat": 44.460649,
+   "lng": 21.257305,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Veljko Sarić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Neša Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Stevan Baljošević",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Žikica Budimirović",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Marko Milivojević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Dragana Kovačević",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Ljiljana Stojimirović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Nenad Pavlović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Član",
+     "ime": "Jovana Babić",
+     "predlagac": "saicic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/742/35.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/592/35.PDF"
+   }
+  },
+  {
+   "broj": 36,
+   "naziv": "Dom kulture",
+   "naselje": "Četereže",
+   "adresa": "ul. Stanoja Glavaša br. 5",
+   "lat": 44.370521,
+   "lng": 21.241603,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Miloš Marković",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Srđan Milanović",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Zoran Jovičić",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Nebojša Stojanović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Slađan Stokić",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Goran Čedomirović",
+     "predlagac": "sl"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Radomir Petrović",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Dragan Blagojević",
+     "predlagac": "dacic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/778/36.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/613/36.PDF"
+   }
+  },
+  {
+   "broj": 37,
+   "naziv": "Dom kulture",
+   "naselje": "Četereže",
+   "adresa": "ul. Stanoja Glavaša br. 5",
+   "lat": 44.370521,
+   "lng": 21.241603,
+   "preciznost": "adresa",
+   "stalni": [
+    {
+     "uloga": "Predsednik",
+     "ime": "Slađana Stanojević",
+     "predlagac": "av"
+    },
+    {
+     "uloga": "Zamenik predsednika",
+     "ime": "Mikica Manojlović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "1. član",
+     "ime": "Zorica Blagojević",
+     "predlagac": "nou"
+    },
+    {
+     "uloga": "Zamenik 1. člana",
+     "ime": "Radiša Manojlović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "2. član",
+     "ime": "Rade Manojlović",
+     "predlagac": "sl"
+    },
+    {
+     "uloga": "Zamenik 2. člana",
+     "ime": "Žaklina Carić",
+     "predlagac": "av"
+    }
+   ],
+   "prosireni": [
+    {
+     "uloga": "Član",
+     "ime": "Sreto Andrić",
+     "predlagac": "dacic"
+    },
+    {
+     "uloga": "Zamenik člana",
+     "ime": "Dragana Miloradović",
+     "predlagac": "dacic"
+    }
+   ],
+   "resenja": {
+    "stalni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/868/799/37.PDF",
+    "prosireni": "https://www.rik.parlament.gov.rs/extfile/sr/files/additionalDocuments/871/634/37.PDF"
+   }
+  }
+ ]
+}

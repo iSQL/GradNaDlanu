@@ -7688,3 +7688,272 @@ button { font-family: inherit; }
 }
 .biseri-copylink:hover { border-color: var(--navy); color: var(--navy); }
 .biseri-copylink.is-copied { border-color: var(--moss); color: var(--moss); }
+
+/* ============================================
+   /predsednicki2026 — birački odbori (bo-*)
+   ============================================ */
+.bo-shell { max-width: 1240px; }
+.bo-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  margin-bottom: 8px;
+}
+.bo-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-bottom: 14px;
+}
+.bo-filter-grow { flex: 1; min-width: 220px; }
+.bo-filter-grow .ms-field-input { width: 100%; }
+.bo-clear {
+  background: none;
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  padding: 9px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.bo-clear:hover { border-color: var(--navy); color: var(--navy); }
+.bo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.bo-chip { display: inline-flex; align-items: center; gap: 7px; }
+.bo-chip-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.bo-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.bo-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+.bo-summary strong { color: var(--navy); }
+.bo-summary-sep { width: 1px; height: 14px; background: var(--line-2); }
+
+.bo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: start;
+}
+.bo-map-col {
+  position: sticky;
+  top: calc(var(--nav-h) + 16px);
+  order: 2;
+}
+.bo-list { display: flex; flex-direction: column; gap: 14px; order: 1; min-width: 0; }
+/* Visinu nosi wrapper — globalni .leaflet-canvas je absolute/inset:0. */
+.bo-map-wrap {
+  position: relative;
+  height: calc(100vh - var(--nav-h) - 110px);
+  min-height: 380px;
+  max-height: 760px;
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.bo-map-note { font-size: 11.5px; color: var(--muted); margin: 8px 2px 0; line-height: 1.45; }
+
+.bo-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 15px;
+  background: var(--navy);
+  color: #fff;
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  position: relative;
+  transition: transform 0.12s;
+}
+.bo-pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #fff;
+  border-bottom: 0;
+}
+.bo-pin.is-approx { border-style: dashed; }
+.bo-pin.is-selected { background: var(--gold); color: var(--navy); transform: scale(1.15); }
+.bo-pin.is-multi { background: var(--navy-2); }
+.bo-tip-addr { font-size: 11.5px; color: #555; margin-top: 3px; }
+
+/* Grupa po naselju (mali zoom): krug sa brojem biračkih mesta. */
+.bo-cluster {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--paper);
+  border: 3px solid rgba(250, 246, 240, 0.95);
+  box-shadow: 0 0 0 4px rgba(29, 53, 87, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.bo-cluster:hover { transform: scale(1.08); }
+.bo-cluster.is-selected { background: var(--gold); color: var(--navy); }
+.bo-tip-title { font-weight: 700; margin-bottom: 3px; }
+
+.bo-card {
+  background: var(--paper-hi);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px 12px;
+  box-shadow: 0 1px 0 rgba(29, 53, 87, 0.04);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.bo-card.is-selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(194, 155, 71, 0.35); }
+.bo-card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; }
+.bo-num {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.bo-card-title-wrap { flex: 1; min-width: 0; }
+.bo-card-title {
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--navy);
+  margin: 1px 0 4px;
+}
+.bo-card-meta { font-size: 12.5px; color: var(--ink-2); }
+.bo-approx {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border: 1px dashed var(--gold);
+  border-radius: 999px;
+  font-size: 10.5px;
+  color: var(--gold-2);
+  vertical-align: 1px;
+}
+.bo-map-btn {
+  flex-shrink: 0;
+  background: none;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+.bo-map-btn:hover { border-color: var(--navy); }
+.bo-card-actions { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex-shrink: 0; }
+.bo-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  color: var(--paper);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bo-nav-btn:hover { background: var(--navy-2); }
+
+.bo-section { margin-top: 10px; }
+.bo-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.bo-rows { list-style: none; margin: 0; padding: 0; }
+.bo-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+}
+.bo-row:last-child { border-bottom: none; }
+.bo-row.is-dim { opacity: 0.4; }
+.bo-row.is-match { background: rgba(194, 155, 71, 0.14); margin: 0 -8px; padding: 7px 8px; border-radius: 6px; }
+.bo-role { color: var(--ink-2); font-size: 12.5px; }
+.bo-name { color: var(--ink); font-weight: 600; }
+.bo-name.is-empty { color: var(--muted); font-weight: 400; font-style: italic; }
+.bo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid;
+  border-radius: 999px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+.bo-none { font-size: 13px; color: var(--muted); padding: 7px 0; }
+.bo-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+.bo-card-foot a { font-size: 12px; color: var(--slate); text-decoration: none; }
+.bo-card-foot a:hover { text-decoration: underline; }
+.bo-source { font-size: 12px; color: var(--muted); margin-top: 28px; line-height: 1.5; }
+.bo-source a { color: var(--slate); }
+
+@media (max-width: 980px) {
+  .bo-layout { grid-template-columns: 1fr; }
+  .bo-map-col { position: static; order: 0; }
+  .bo-map-wrap { height: 340px; min-height: 0; }
+}
+@media (max-width: 560px) {
+  .bo-row { grid-template-columns: 1fr auto; row-gap: 2px; }
+  .bo-role { grid-column: 1 / -1; font-size: 11px; }
+  .bo-map-btn { display: none; }
+}
