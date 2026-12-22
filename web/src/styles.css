@@ -8000,6 +8000,18 @@ button { font-family: inherit; }
 .bo-row.is-match { background: rgba(194, 155, 71, 0.14); margin: 0 -8px; padding: 7px 8px; border-radius: 6px; }
 .bo-role { color: var(--ink-2); font-size: 12.5px; }
 .bo-name { color: var(--ink); font-weight: 600; }
+.bo-swap { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-2); margin-top: 1px; }
+.bo-swap-note {
+  margin: 12px 0 0;
+  padding: 9px 13px;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: rgba(194, 155, 71, 0.14);
+  border-left: 3px solid var(--gold);
+  border-radius: 6px;
+}
 .bo-name.is-empty { color: var(--muted); font-weight: 400; font-style: italic; }
 .bo-tag {
   display: inline-flex;

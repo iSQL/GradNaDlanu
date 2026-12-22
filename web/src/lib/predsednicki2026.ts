@@ -11,6 +11,8 @@ export interface ClanOdbora {
   /** null = mesto ostalo upražnjeno ("/" u rešenju). */
   ime: string | null;
   predlagac: PredlagacId;
+  /** Zamena po predlogu predlagača: ime iz objavljenog rešenja, dok RIK ne objavi izmenu. */
+  umesto?: string;
 }
 
 export interface BirackoMesto {
@@ -37,6 +39,8 @@ export interface Predsednicki2026Data {
     organ: string;
     izvor: string;
     napomena: string;
+    /** Prikazuje se u zaglavlju kad neki članovi imaju `umesto`. */
+    napomenaZamene?: string;
   };
   /** Samo predlagači koji postoje u toj opštini. */
   predlagaci: Partial<Record<PredlagacId, string>>;

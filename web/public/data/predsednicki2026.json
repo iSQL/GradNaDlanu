@@ -5,7 +5,8 @@
   "datumResenja": "2026-12-16",
   "organ": "Izborna komisija opštine Žabari",
   "izvor": "https://www.rik.parlament.gov.rs/dokumenta/sr/41985",
-  "napomena": "Podaci su preuzeti iz rešenja objavljenih na sajtu RIK-a (skenirani dokumenti, pročitani OCR-om). Merodavna su originalna rešenja."
+  "napomena": "Podaci su preuzeti iz rešenja objavljenih na sajtu RIK-a (skenirani dokumenti, pročitani OCR-om). Merodavna su originalna rešenja.",
+  "napomenaZamene": "Podaci za 17 članova na 12 biračkih mesta usklađeni su 22. decembra 2026. sa predlozima predlagača za zamenu. Rešenja o tim zamenama još nisu objavljena na sajtu RIK-a, a kod svake zamene piše ko je imenovan u objavljenom rešenju."
  },
  "predlagaci": {
   "sl": "Poslanička grupa „Studentska lista“",
@@ -41,8 +42,9 @@
     },
     {
      "uloga": "Zamenik 1. člana",
-     "ime": "Sara Milak",
-     "predlagac": "sl"
+     "ime": "Milica Stanković Miloradović",
+     "predlagac": "sl",
+     "umesto": "Sara Milak"
     },
     {
      "uloga": "2. član",
@@ -51,8 +53,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Marija Božović",
-     "predlagac": "sl"
+     "ime": "Ivan Stanković",
+     "predlagac": "sl",
+     "umesto": "Marija Božović"
     }
    ],
    "prosireni": [
@@ -130,8 +133,9 @@
     },
     {
      "uloga": "Član",
-     "ime": "Aleksandar Rašić",
-     "predlagac": "saicic"
+     "ime": "Jasna Drndarević",
+     "predlagac": "saicic",
+     "umesto": "Aleksandar Rašić"
     },
     {
      "uloga": "Zamenik člana",
@@ -321,8 +325,9 @@
    "prosireni": [
     {
      "uloga": "Član",
-     "ime": "Nemanja Kecojević",
-     "predlagac": "saicic"
+     "ime": "Ana Marković",
+     "predlagac": "saicic",
+     "umesto": "Nemanja Kecojević"
     },
     {
      "uloga": "Zamenik člana",
@@ -1265,8 +1270,9 @@
     },
     {
      "uloga": "Član",
-     "ime": "Marija Vidović",
-     "predlagac": "saicic"
+     "ime": "Mila Rosić",
+     "predlagac": "saicic",
+     "umesto": "Marija Vidović"
     }
    ],
    "resenja": {
@@ -1372,8 +1378,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Jovan Petrović",
-     "predlagac": "sl"
+     "ime": "Stevan Baljošević",
+     "predlagac": "sl",
+     "umesto": "Jovan Petrović"
     }
    ],
    "prosireni": [
@@ -1389,8 +1396,9 @@
     },
     {
      "uloga": "Član",
-     "ime": "Ognjen Kovačević",
-     "predlagac": "saicic"
+     "ime": "Tijana Đorđević",
+     "predlagac": "saicic",
+     "umesto": "Ognjen Kovačević"
     }
    ],
    "resenja": {
@@ -1419,8 +1427,9 @@
     },
     {
      "uloga": "1. član",
-     "ime": "Mateja Marković",
-     "predlagac": "sl"
+     "ime": "Jovan Petrović",
+     "predlagac": "sl",
+     "umesto": "Mateja Marković"
     },
     {
      "uloga": "Zamenik 1. člana",
@@ -1486,8 +1495,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Violeta Bogdanović",
-     "predlagac": "sl"
+     "ime": "Nevena Tomić",
+     "predlagac": "sl",
+     "umesto": "Violeta Bogdanović"
     }
    ],
    "prosireni": [
@@ -1498,8 +1508,9 @@
     },
     {
      "uloga": "Član",
-     "ime": "Milica Kovačević",
-     "predlagac": "saicic"
+     "ime": "Violeta Bogdanović",
+     "predlagac": "saicic",
+     "umesto": "Milica Kovačević"
     }
    ],
    "resenja": {
@@ -1662,8 +1673,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Vojislav Petrović",
-     "predlagac": "sl"
+     "ime": "Nenad Militarević",
+     "predlagac": "sl",
+     "umesto": "Vojislav Petrović"
     }
    ],
    "prosireni": [
@@ -1776,8 +1788,9 @@
     },
     {
      "uloga": "Zamenik 1. člana",
-     "ime": "Aleksandar Šneblić",
-     "predlagac": "sl"
+     "ime": "Marija Božović",
+     "predlagac": "sl",
+     "umesto": "Aleksandar Šneblić"
     },
     {
      "uloga": "2. član",
@@ -1786,8 +1799,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Zoran Radojković",
-     "predlagac": "sl"
+     "ime": "Sara Milak",
+     "predlagac": "sl",
+     "umesto": "Zoran Radojković"
     }
    ],
    "prosireni": [
@@ -1905,8 +1919,9 @@
     },
     {
      "uloga": "2. član",
-     "ime": "Daniel Glid",
-     "predlagac": "sl"
+     "ime": "Nataša Nikolić",
+     "predlagac": "sl",
+     "umesto": "Daniel Glid"
     },
     {
      "uloga": "Zamenik 2. člana",
@@ -1967,8 +1982,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Marko Stevanović",
-     "predlagac": "sl"
+     "ime": "Daniel Glid",
+     "predlagac": "sl",
+     "umesto": "Marko Stevanović"
     }
    ],
    "prosireni": [
@@ -2009,8 +2025,9 @@
     },
     {
      "uloga": "1. član",
-     "ime": "Stevan Baljošević",
-     "predlagac": "sl"
+     "ime": "Nikola Stokić",
+     "predlagac": "sl",
+     "umesto": "Stevan Baljošević"
     },
     {
      "uloga": "Zamenik 1. člana",
@@ -2024,8 +2041,9 @@
     },
     {
      "uloga": "Zamenik 2. člana",
-     "ime": "Dragana Kovačević",
-     "predlagac": "sl"
+     "ime": "Luka Novković",
+     "predlagac": "sl",
+     "umesto": "Dragana Kovačević"
     }
    ],
    "prosireni": [

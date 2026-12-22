@@ -62,7 +62,10 @@ function ClanRow({ c, match, dimmed }: { c: ClanOdbora; match: boolean; dimmed: 
   return (
     <li className={`bo-row ${match ? 'is-match' : ''} ${dimmed ? 'is-dim' : ''}`}>
       <span className="bo-role">{c.uloga}</span>
-      <span className={`bo-name ${c.ime ? '' : 'is-empty'}`}>{c.ime ?? 'nije imenovan'}</span>
+      <span className={`bo-name ${c.ime ? '' : 'is-empty'}`}>
+        {c.ime ?? 'nije imenovan'}
+        {c.umesto && <span className="bo-swap">predlog zamene, umesto: {c.umesto}</span>}
+      </span>
       <PredlagacTag id={c.predlagac} />
     </li>
   );
@@ -203,6 +206,7 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
             {data ? ` svih ${data.mesta.length} biračkih mesta` : ' svih biračkih mesta'}, prema rešenjima{' '}
             {opstina.organGen} od 16. decembra 2026.
           </p>
+          {data?.meta.napomenaZamene && <p className="bo-swap-note">{data.meta.napomenaZamene}</p>}
           <nav className="bo-opstine" aria-label="Opština">
             {OPSTINE_ORDER.map((id) => (
               <Link
