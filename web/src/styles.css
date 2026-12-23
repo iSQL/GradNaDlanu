@@ -8073,3 +8073,296 @@ button { font-family: inherit; }
   .bo-role { grid-column: 1 / -1; font-size: 11px; }
   .bo-map-btn { display: none; }
 }
+
+/* Dugme "Čeklista" uz naslov. */
+.bo-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.bo-title-row h1 { margin: 0; }
+.bo-cek-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bo-cek-btn:hover { background: var(--gold-2); }
+.bo-cek-btn:focus-visible,
+.bo-btn:focus-visible,
+.bo-dialog-x:focus-visible,
+.cek-tab:focus-visible,
+.cek-link:focus-visible { outline: 3px solid var(--slate); outline-offset: 2px; }
+
+/* Filter biračkih mesta: dugme izgleda kao susedni select. */
+.bo-filter-bar .bo-pick-btn {
+  min-width: 190px;
+  padding: 0 38px 0 14px;
+  font-family: inherit;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%231D3557' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.bo-filter-bar .bo-pick-btn.is-set { border-color: var(--navy); }
+.bo-chips-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--line-2); flex-shrink: 0; }
+
+/* Modali (čeklista, izbor biračkih mesta): nativni <dialog>. */
+html:has(.bo-dialog[open]) { overflow: hidden; }
+.bo-dialog {
+  width: min(940px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper-hi);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  /* Modal izbora mesta je u DOM-u unutar .prb-filter (velika slova, razmak). */
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.bo-dialog::backdrop { background: rgba(22, 46, 78, 0.55); }
+.bo-dialog-inner { display: flex; flex-direction: column; height: min(780px, calc(100dvh - 48px)); }
+.bo-dialog-x {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+.bo-dialog-x:hover { background: rgba(138, 128, 114, 0.2); }
+.bo-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bo-btn:hover:not(:disabled) { border-color: var(--navy); }
+.bo-btn:disabled { opacity: 0.45; cursor: default; }
+.bo-btn.is-primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.bo-pick-dialog { width: min(520px, calc(100vw - 32px)); }
+.bo-pick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 12px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.bo-pick-head h2 { margin: 0; font-family: 'Marcellus', Georgia, serif; font-weight: 500; font-size: 21px; color: var(--navy); }
+.bo-pick-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 22px 18px; }
+.bo-pick-group { position: relative; min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
+.bo-pick-group legend { padding: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--navy); }
+.bo-pick-group > .cek-link { position: absolute; right: 0; top: -30px; }
+.bo-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.bo-pick-row input,
+.cek-item input { flex-shrink: 0; width: 22px; height: 22px; margin: 0; accent-color: var(--navy); cursor: pointer; }
+.bo-pick-num { flex-shrink: 0; min-width: 22px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+
+/* Čeklista za predsednika i zamenika BO (cek-*). */
+.cek-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 14px 18px 26px;
+  background: var(--navy);
+  color: #fff;
+}
+.cek-head h2 { margin: 0; font-family: 'Marcellus', Georgia, serif; font-weight: 500; font-size: 23px; line-height: 1.2; color: #fff; }
+.cek-progress-text { margin-top: 4px; font-size: 13px; color: var(--paper-2); font-variant-numeric: tabular-nums; }
+.cek-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255, 255, 255, 0.18); }
+.cek-progress span { display: block; height: 100%; background: var(--gold); transition: width 0.2s; }
+
+.cek-tabs {
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(92px, 1fr);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-2);
+}
+.cek-tabs::-webkit-scrollbar { display: none; }
+.cek-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 11px 6px 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.cek-tab:focus-visible { outline-offset: -3px; }
+.cek-tab:hover { background: rgba(255, 255, 255, 0.5); }
+.cek-tab-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cek-tab-name { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.cek-tab-count { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.cek-tab.is-full .cek-tab-num { background: var(--moss); border-color: var(--moss); color: #fff; }
+.cek-tab.is-reminder .cek-tab-num { background: var(--gold); border-color: var(--gold); }
+.cek-tab[aria-selected='true'] { background: var(--paper-hi); border-bottom-color: var(--navy); color: var(--navy); }
+.cek-tab[aria-selected='true']:not(.is-full):not(.is-reminder) .cek-tab-num { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.cek-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 22px 26px 20px; }
+.cek-title { margin: 0 0 6px; font-family: 'Marcellus', Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--navy); }
+.cek-lead { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.cek-dates { list-style: none; margin: 12px 0 6px; padding: 4px 16px; background: rgba(194, 155, 71, 0.16); border-radius: 10px; }
+.cek-dates li { display: flex; gap: 14px; padding: 8px 0; font-size: 14.5px; line-height: 1.45; }
+.cek-dates strong { flex-shrink: 0; min-width: 52px; color: var(--navy); }
+.cek-group { margin-top: 10px; }
+.cek-group + .cek-group { margin-top: 24px; }
+.cek-group-title { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; color: var(--navy); }
+.cek-items { list-style: none; margin: 0; padding: 0; }
+.cek-items > li { border-bottom: 1px solid var(--line); }
+.cek-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.cek-item.is-key span { font-weight: 700; }
+.cek-item.is-done span { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--muted); }
+.cek-item input { accent-color: var(--moss); }
+.cek-material { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; padding: 0 0 14px 36px; }
+.cek-material li { padding: 10px 12px; background: var(--paper); border-radius: 10px; font-size: 13.5px; line-height: 1.4; }
+.cek-material strong { display: block; color: var(--navy); }
+.cek-flow { list-style: none; counter-reset: korak; display: flex; margin: 10px 0 12px; padding: 0; }
+.cek-flow li {
+  position: relative;
+  flex: 1;
+  counter-increment: korak;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cek-flow li::before {
+  content: counter(korak);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 7px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #fff;
+  font-size: 16px;
+}
+.cek-flow li + li::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line-2);
+}
+.cek-link { padding: 6px 0; border: 0; background: none; color: var(--navy); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.cek-box { margin-top: 14px; padding: 16px 20px; background: var(--paper); border-radius: 12px; font-size: 15px; line-height: 1.5; }
+.cek-box h4 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; font-size: 16px; color: var(--navy); }
+.cek-box ul, .cek-box ol { margin: 0; padding-left: 20px; }
+.cek-box li { padding: 3px 0; }
+.cek-box.is-main { background: var(--navy); color: #fff; }
+.cek-box.is-main h4 { color: #fff; }
+.cek-box.is-main li::marker { color: var(--gold); font-weight: 700; }
+.cek-rules { columns: 2; column-gap: 36px; }
+.cek-rules li { break-inside: avoid; }
+.cek-call-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cek-box.is-police { background: rgba(181, 83, 42, 0.13); }
+.cek-tel { display: inline-flex; align-items: center; min-height: 36px; padding: 0 18px; border-radius: 999px; background: #A34621; color: #fff; font-weight: 700; text-decoration: none; }
+.cek-note { margin: 14px 0 0; padding: 11px 16px; background: rgba(194, 155, 71, 0.2); border-radius: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.5; }
+.cek-note.is-strong { border: 2px solid var(--gold); }
+.cek-saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 22px; font-size: 13px; color: var(--ink-2); }
+.cek-reset { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.cek-foot {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 22px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper-hi);
+}
+
+@media (max-width: 720px) {
+  .bo-filter-bar { flex-wrap: wrap; }
+  .bo-filter-bar .bo-filter-place,
+  .bo-filter-bar .bo-filter-bm { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .bo-filter-bar .bo-pick-btn { width: 100%; min-width: 0; padding: 0 28px 0 11px; font-size: 14px; background-position: right 10px center; }
+  .bo-filter-bar .bo-filter-grow { flex: 1 1 60%; }
+  .bo-chips > * { flex-shrink: 0; }
+
+  .cek-dialog { width: 100vw; margin: 0; border-radius: 0; }
+  .cek-dialog .bo-dialog-inner { height: 100dvh; }
+  .bo-pick-dialog { width: 100vw; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .bo-pick-dialog .bo-dialog-inner { height: 82dvh; }
+  .cek-head { padding: 12px 6px 16px 18px; }
+  .cek-head h2 { font-size: 19px; }
+  .cek-tabs { grid-auto-columns: 84px; }
+  .cek-body { padding: 18px 18px 16px; }
+  .cek-title { font-size: 21px; }
+  .cek-material { grid-template-columns: 1fr 1fr; padding-left: 0; }
+  .cek-flow li { font-size: 12px; }
+  .cek-rules { columns: 1; }
+  .cek-call-grid { grid-template-columns: 1fr; gap: 0; }
+  .cek-foot { padding-left: 18px; padding-right: 18px; }
+}

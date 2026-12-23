@@ -72,6 +72,8 @@ export interface OpstinaConfig {
   /** Početni centar i zoom mape, pre nego što se uklopi u biračka mesta. */
   center: [number, number];
   zoom: number;
+  /** Dugme "Čeklista" (lib/ceklistaBO.ts) ispod naslova. */
+  ceklista?: boolean;
 }
 
 export const OPSTINE: Record<OpstinaId, OpstinaConfig> = {
@@ -83,6 +85,7 @@ export const OPSTINE: Record<OpstinaId, OpstinaConfig> = {
     dataUrl: '/data/predsednicki2026.json',
     center: [44.39, 21.235],
     zoom: 11,
+    ceklista: true,
   },
   velikaPlana: {
     id: 'velikaPlana',

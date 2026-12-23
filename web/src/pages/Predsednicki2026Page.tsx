@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { BirackaMestaPicker } from '../components/BirackaMestaPicker';
 import {
   OPSTINE,
   OPSTINE_ORDER,
@@ -13,6 +14,8 @@ import {
   type PredlagacId,
   type Predsednicki2026Data,
 } from '../lib/predsednicki2026';
+
+const CeklistaBO = lazy(() => import('../components/CeklistaBO'));
 
 const BirackaMestaMap = lazy(() =>
   import('../components/BirackaMestaMap').then((m) => ({ default: m.BirackaMestaMap })),
@@ -31,8 +34,27 @@ function IconNavigate() {
   );
 }
 
+function IconChecklist() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path
+        d="m1.5 4 1.4 1.4L5.5 2.6M1.5 11l1.4 1.4 2.6-2.8M8 4h6.5M8 11h6.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function isPredlagac(v: string | null): v is PredlagacId {
   return !!v && (PREDLAGAC_ORDER as string[]).includes(v);
+}
+
+/** Predsednik i zamenik predsednika odbora (ne zamenici članova). */
+function isVodja(c: ClanOdbora): boolean {
+  return c.uloga === 'Predsednik' || c.uloga === 'Zamenik predsednika';
 }
 
 /** Padež uz broj: 1 član, 2-4 člana, 5+ članova (21 član, 12 članova…). */
@@ -81,6 +103,13 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
   const q = params.get('ime') ?? '';
   const pRaw = params.get('predlagac');
   const predlagac: PredlagacId | null = isPredlagac(pRaw) ? pRaw : null;
+  const mestaRaw = params.get('mesta') ?? '';
+  const izabranaMesta = useMemo(
+    () => [...new Set(mestaRaw.split(',').map(Number))].filter((n) => Number.isInteger(n) && n > 0),
+    [mestaRaw],
+  );
+  const samoVodje = params.get('funkcija') === 'predsednici';
+  const ceklistaTab = opstina.ceklista ? params.get('ceklista') : null;
   const selBroj = Number(params.get('bm')) || null;
 
   const mapRef = useRef<HTMLDivElement>(null);
@@ -116,9 +145,24 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
         else next.delete(key);
         // Promena filtera poništava izbor pojedinačnog BM-a.
         if (key !== 'bm') next.delete('bm');
+        // Izabrana biračka mesta važe samo u okviru naselja u kom su birana.
+        if (key === 'naselje') next.delete('mesta');
         return next;
       },
       { replace: true },
+    );
+  };
+
+  // Otvaranje dodaje korak u istoriju, da "nazad" na telefonu zatvori čeklistu.
+  const setCeklista = (tab: string | null, replace = true) => {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (tab === null) next.delete('ceklista');
+        else next.set('ceklista', tab);
+        return next;
+      },
+      { replace },
     );
   };
 
@@ -134,25 +178,31 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
   const memberMatches = (c: ClanOdbora) =>
     (!qf || (!!c.ime && fold(c.ime).includes(qf))) && (!predlagac || c.predlagac === predlagac);
   const memberFilterOn = !!qf || !!predlagac;
+  /** Članovi koji se prikazuju: ceo odbor ili samo predsednik i zamenik. */
+  const clanovi = (m: BirackoMesto) => {
+    const svi = [...m.stalni, ...m.prosireni];
+    return samoVodje ? svi.filter(isVodja) : svi;
+  };
 
   const visible = useMemo(() => {
     if (!data) return [];
     return data.mesta.filter((m) => {
       if (naselje && m.naselje !== naselje) return false;
-      if (memberFilterOn && ![...m.stalni, ...m.prosireni].some(memberMatches)) return false;
+      if (izabranaMesta.length && !izabranaMesta.includes(m.broj)) return false;
+      if (memberFilterOn && !clanovi(m).some(memberMatches)) return false;
       return true;
     });
-    // memberMatches zavisi samo od qf/predlagac
+    // memberMatches zavisi samo od qf/predlagac, clanovi od samoVodje
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, naselje, qf, predlagac, memberFilterOn]);
+  }, [data, naselje, izabranaMesta, samoVodje, qf, predlagac, memberFilterOn]);
 
   const matchCount = useMemo(
     () =>
       memberFilterOn
-        ? visible.reduce((n, m) => n + [...m.stalni, ...m.prosireni].filter(memberMatches).length, 0)
+        ? visible.reduce((n, m) => n + clanovi(m).filter(memberMatches).length, 0)
         : 0,
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [visible, qf, predlagac, memberFilterOn],
+    [visible, samoVodje, qf, predlagac, memberFilterOn],
   );
 
   const selected = useMemo(
@@ -163,10 +213,16 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
   // Broj imenovanih po predlagaču u vidljivim BM-ovima (bez upražnjenih mesta).
   const counts = useMemo(() => {
     const c = emptyCounts();
-    const scope = data?.mesta.filter((m) => !naselje || m.naselje === naselje) ?? [];
-    for (const m of scope) for (const x of [...m.stalni, ...m.prosireni]) if (x.ime) c[x.predlagac]++;
+    const scope =
+      data?.mesta.filter(
+        (m) =>
+          (!naselje || m.naselje === naselje) &&
+          (!izabranaMesta.length || izabranaMesta.includes(m.broj)),
+      ) ?? [];
+    for (const m of scope) for (const x of clanovi(m)) if (x.ime) c[x.predlagac]++;
     return c;
-  }, [data, naselje]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, naselje, izabranaMesta, samoVodje]);
 
   const presidents = useMemo(() => {
     const c = emptyCounts();
@@ -193,14 +249,22 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
   const predlagaci = data ? PREDLAGAC_ORDER.filter((id) => data.predlagaci[id]) : [];
 
   const clearAll = () => setParams(new URLSearchParams(), { replace: true });
-  const anyFilter = !!naselje || !!q || !!predlagac;
+  const anyFilter = !!naselje || !!q || !!predlagac || !!izabranaMesta.length || samoVodje;
 
   return (
     <div className="page page-bo" ref={pageRef}>
       <div className="page-shell bo-shell">
         <header className="page-head">
           <div className="bo-eyebrow">Izbori za predsednika Republike · 27. decembar 2026.</div>
-          <h1>Birački odbori u opštini {opstina.naziv}</h1>
+          <div className="bo-title-row">
+            <h1>Birački odbori u opštini {opstina.naziv}</h1>
+            {opstina.ceklista && (
+              <button className="bo-cek-btn" onClick={() => setCeklista('', false)}>
+                <IconChecklist />
+                Čeklista
+              </button>
+            )}
+          </div>
           <p className="page-sub">
             Ko je imenovan na kom biračkom mestu i na čiji predlog, stalni i prošireni sastav
             {data ? ` svih ${data.mesta.length} biračkih mesta` : ' svih biračkih mesta'}, prema rešenjima{' '}
@@ -238,6 +302,14 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
                 ))}
               </select>
             </label>
+            <div className="prb-filter bo-filter-bm">
+              <span className="bo-filter-label" aria-hidden="true">Biračka mesta</span>
+              <BirackaMestaPicker
+                mesta={data?.mesta.filter((m) => !naselje || m.naselje === naselje) ?? []}
+                selected={izabranaMesta}
+                onChange={(b) => setParam('mesta', b.join(',') || null)}
+              />
+            </div>
             <label className="prb-filter bo-filter-grow">
               <span className="bo-filter-label">Ime člana</span>
               <input
@@ -256,7 +328,16 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
             )}
           </div>
 
-          <div className="bo-chips" role="group" aria-label="Predlagač">
+          <div className="bo-chips" role="group" aria-label="Funkcija i predlagač">
+            <button
+              className={`prb-chip bo-chip ${samoVodje ? 'is-active' : ''}`}
+              aria-pressed={samoVodje}
+              onClick={() => setParam('funkcija', samoVodje ? null : 'predsednici')}
+            >
+              {samoVodje && <span aria-hidden="true">✓</span>}
+              Samo predsednici i zamenici
+            </button>
+            <span className="bo-chips-sep" aria-hidden="true" />
             <button
               className={`prb-chip ${!predlagac ? 'is-active' : ''}`}
               onClick={() => setParam('predlagac', null)}
@@ -381,26 +462,30 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
                 </header>
 
                 <div className="bo-section">
-                  <div className="bo-section-title">Stalni sastav</div>
+                  <div className="bo-section-title">
+                    {samoVodje ? 'Predsednik i zamenik' : 'Stalni sastav'}
+                  </div>
                   <ul className="bo-rows">
-                    {m.stalni.map((c, i) => (
+                    {(samoVodje ? m.stalni.filter(isVodja) : m.stalni).map((c, i) => (
                       <ClanRow key={i} c={c} match={memberFilterOn && memberMatches(c)} dimmed={memberFilterOn && !memberMatches(c)} />
                     ))}
                   </ul>
                 </div>
 
-                <div className="bo-section">
-                  <div className="bo-section-title">Prošireni sastav</div>
-                  {m.prosireni.length === 0 ? (
-                    <div className="bo-none">Nema imenovanih.</div>
-                  ) : (
-                    <ul className="bo-rows">
-                      {m.prosireni.map((c, i) => (
-                        <ClanRow key={i} c={c} match={memberFilterOn && memberMatches(c)} dimmed={memberFilterOn && !memberMatches(c)} />
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                {!samoVodje && (
+                  <div className="bo-section">
+                    <div className="bo-section-title">Prošireni sastav</div>
+                    {m.prosireni.length === 0 ? (
+                      <div className="bo-none">Nema imenovanih.</div>
+                    ) : (
+                      <ul className="bo-rows">
+                        {m.prosireni.map((c, i) => (
+                          <ClanRow key={i} c={c} match={memberFilterOn && memberMatches(c)} dimmed={memberFilterOn && !memberMatches(c)} />
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
 
                 <footer className="bo-card-foot">
                   <a href={m.resenja.stalni} target="_blank" rel="noopener noreferrer">
@@ -425,6 +510,17 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
           </p>
         )}
       </div>
+
+      {ceklistaTab !== null && (
+        <Suspense fallback={null}>
+          <CeklistaBO
+            opstina={opstinaId}
+            tab={ceklistaTab}
+            onTab={(t) => setCeklista(t)}
+            onClose={() => setCeklista(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
