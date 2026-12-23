@@ -6,7 +6,7 @@
   "organ": "Izborna komisija opštine Žabari",
   "izvor": "https://www.rik.parlament.gov.rs/dokumenta/sr/41985",
   "napomena": "Podaci su preuzeti iz rešenja objavljenih na sajtu RIK-a (skenirani dokumenti, pročitani OCR-om). Merodavna su originalna rešenja.",
-  "napomenaZamene": "Podaci za 17 članova na 12 biračkih mesta usklađeni su 22. decembra 2026. sa predlozima predlagača za zamenu. Rešenja o tim zamenama još nisu objavljena na sajtu RIK-a, a kod svake zamene piše ko je imenovan u objavljenom rešenju."
+  "napomenaZamene": "Podaci za 19 članova na 14 biračkih mesta usklađeni su 23. decembra 2026. sa predlozima predlagača za zamenu. Rešenja o tim zamenama još nisu objavljena na sajtu RIK-a, a kod svake zamene piše ko je imenovan u objavljenom rešenju."
  },
  "predlagaci": {
   "sl": "Poslanička grupa „Studentska lista“",
@@ -450,8 +450,9 @@
     },
     {
      "uloga": "Zamenik člana",
-     "ime": "Božica Pipović",
-     "predlagac": "saicic"
+     "ime": "Biljana Mijajlović",
+     "predlagac": "saicic",
+     "umesto": "Božica Pipović"
     }
    ],
    "resenja": {
@@ -1015,8 +1016,9 @@
     },
     {
      "uloga": "2. član",
-     "ime": "Nelu Mađinca",
-     "predlagac": "sl"
+     "ime": "Dejan Radović",
+     "predlagac": "sl",
+     "umesto": "Nelu Mađinca"
     },
     {
      "uloga": "Zamenik 2. člana",
