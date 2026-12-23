@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<base href="/brmbrm/">
+<title>Žabari: selo u 3D</title>
+<meta name="description" content="Prošetaj ili se provozaj kroz selo Žabari u 3D: ulice, dvorišta, bašte i centar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Žabari: selo u 3D">
+<meta property="og:description" content="Prošetaj ili se provozaj kroz selo Žabari u 3D: ulice, dvorišta, bašte i centar.">
+<meta property="og:url" content="https://zabari.net/brmbrm">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--sign:#f4c52d;--ink:#1c1c1a;--red:#c93a25;--paper:#f7f6f2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;overflow:hidden;background:#cfe2ec;color:var(--ink);font:16px/1.45 Overpass,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:8px;padding:6px 14px;background:var(--paper);font-weight:600;cursor:pointer}button:hover{background:#fff}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#cfe2ec;font-size:20px;font-weight:600;text-align:center;padding:16px}
+#intro{border-right:0;position:fixed;left:0;top:0;bottom:0;width:min(440px,100%);padding:clamp(20px,4vw,44px);background:var(--sign);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:auto}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:800;text-wrap:balance}#intro p{margin:0;max-width:44ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{min-height:60px;font-size:20px;font-weight:700;color:var(--ink)}#go-drive{background:var(--red);color:#fff}#go-drive:hover{background:#dc4a34}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 16px;margin:0;font-size:15px}dt{font-weight:700}dd{margin:0}.fine{font-size:13px;line-height:1.4}
+.play #intro,.hud{display:none}.play .hud{display:block}
+#sign{position:fixed;left:16px;top:16px;max-width:min(340px,calc(100% - 32px));background:var(--sign);color:var(--ink);border-radius:8px;padding:10px 16px 8px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 4px var(--ink);pointer-events:none}
+#street{font-size:22px;font-weight:700;line-height:1.15}#cyr,#addr{font-size:14px;line-height:1.35}select{font:inherit;font-weight:700;width:100%;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);padding:0 12px}label{display:grid;gap:4px;font-weight:600}
+.play #bar{position:fixed;right:16px;top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:60%}
+#sv{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;padding:6px 14px;background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none}#sv:hover{background:#fff}
+#mini{position:fixed;left:16px;bottom:34px;width:176px;height:176px;border-radius:12px;border:3px solid #fff;cursor:pointer}
+.play #speed{display:none}.drive #speed{position:fixed;right:20px;bottom:34px;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 18px 6px}
+#kmh{font-size:48px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;min-width:2.0ch;text-align:right}#limit{width:52px;height:52px;border-radius:50%;border:6px solid var(--red);background:#fff;color:#111;font-weight:800;font-size:20px;display:grid;place-items:center;padding-top:3px;margin-bottom:4px}
+#say{position:fixed;left:50%;top:32%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 16px;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:86%}#say.on{opacity:1}
+#osm{position:fixed;right:0;bottom:0;background:var(--paper);font-size:13px;line-height:1;padding:6px 8px 4px;border-radius:6px 0 0 0}#osm a{color:inherit}
+#map{position:fixed;inset:0;background:var(--paper);display:flex;gap:24px;padding:20px;align-items:center;justify-content:center;overflow:auto}
+#mapw{position:relative;height:100%;flex:1;max-width:900px}#mapc{width:100%;height:100%;cursor:crosshair;touch-action:none;border-radius:10px;display:block}#zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}#zoom button{width:44px;font-size:22px;padding:4px 0 0}#side{width:300px;display:grid;gap:12px}#side h2{margin:0;font-size:32px;line-height:1.05}#side p{margin:0}
+#find{width:100%;height:48px;border:2px solid var(--ink);border-radius:8px;padding:4px 12px;background:#fff}#hits{display:grid;gap:6px}#hits.all{grid-template-columns:1fr 1fr}#hits button{background:#e4e2d8;text-align:left}#close{background:var(--ink);color:#fff}
+#stick{display:none}
+@media(pointer:coarse){.play #stick{display:block;position:fixed;left:20px;bottom:40px;width:128px;height:128px;border-radius:50%;background:rgba(38,41,45,.45);border:2px solid rgba(255,255,255,.7);touch-action:none}#stick i{position:absolute;left:37px;top:37px;width:50px;height:50px;border-radius:50%;background:#fff}#mini{left:auto;right:16px;bottom:auto;top:128px;width:110px;height:110px}.keys{display:none}}
+@media(max-width:760px){#intro{border-right:0;top:auto;width:100%;max-height:66%;justify-content:flex-start;gap:13px}#sign{padding:8px 12px 6px}#street{font-size:18px}.play #bar{top:auto;bottom:34px;right:12px;flex-direction:column;align-items:stretch;gap:6px}#bar button,#sv{font-size:14px;padding:4px 10px}.drive #speed{right:auto;left:16px;bottom:222px;padding:8px 12px 4px}#kmh{font-size:32px}#limit{width:42px;height:42px;font-size:16px;border-width:5px}#map{flex-direction:column;justify-content:flex-start}#mapw{width:100%;flex:none;height:46vh}#side{width:100%}#mini{width:132px;height:132px}}
+@media(max-width:760px) and (pointer:coarse){#mini{width:96px;height:96px;top:16px}#sign{max-width:calc(100% - 140px)}}
+@media(prefers-reduced-motion:reduce){#say{transition:none}}
+</style>
+</head>
+<body>
+<div id="load">Otvaram mapu Žabara</div>
+<canvas id="view" aria-label="3D prikaz sela"></canvas>
+<section id="intro" hidden>
+  <h1>Selo Žabari</h1>
+  <p>Prošetaj ili se provozaj kroz naselje: ulice, dvorišta, bašte i centar, sa oko 1.670 zgrada na svojim pravim mestima.</p>
+  <label for="from">Kreni od<select id="from"><option>Centar</option></select></label>
+  <div class="two"><button id="go-walk">Peške</button><button id="go-drive">Autom</button></div>
+  <dl class="keys"><dt>W A S D</dt><dd>kretanje, ili volan i kočnica</dd><dt>Miš</dt><dd>pogled (klik zaključava, Esc oslobađa)</dd><dt>Shift, razmak</dt><dd>trčanje, skok ili ručna kočnica</dd><dt>E</dt><dd>ulazak u auto i izlazak</dd><dt>V, T, M</dt><dd>kamera, doba dana, mapa</dd><dt>R, N, I</dt><dd>povratak na put, zvuk, oznaka zgrade</dd></dl>
+  <p class="fine">Ulice, osnove zgrada, teren i nazivi su iz otvorenih podataka. Izgled i visina kuća, granice dvorišta, ograde, bašte, drveće, bandere, saobraćaj i ljudi su izmišljeni, ali uverljivi.</p>
+</section>
+<div class="hud">
+  <div id="sign"><div id="street"></div><div id="cyr"></div><div id="addr"></div></div>
+  <div id="bar"><button id="swap">Uđi / izađi</button><button id="cam">Kamera</button><button id="time">Dan</button><button id="snd">Zvuk uključen</button><button id="open">Mapa</button><a id="sv" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Street View</a></div>
+  <canvas id="mini" width="352" height="352" aria-label="Mala mapa, klik otvara veliku"></canvas>
+  <div id="speed"><div id="limit" hidden></div><div><span id="kmh">0</span> km/h</div></div>
+  <div id="stick"><i></i></div>
+</div>
+<div id="say" role="status"></div>
+<section id="map" hidden>
+  <div id="mapw"><canvas id="mapc" width="900" height="900" aria-label="Mapa sela"></canvas><div id="zoom"><button id="zin" aria-label="Približi">+</button><button id="zout" aria-label="Udalji">−</button></div></div>
+  <div id="side"><h2>Idi bilo gde</h2><p>Točkićem ili prstima zumiraj, prevlači da pomeriš, klikni da odeš tamo. Ili potraži ulicu, kućni broj ili zgradu.</p><input id="find" type="text" placeholder="Kneza Miloša" aria-label="Potraži ulicu, kućni broj ili zgradu" autocomplete="off"><div id="hits"></div><button id="close">Nazad u selo</button></div>
+</section>
+<div id="osm">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://github.com/microsoft/GlobalMLBuildingFootprints">Microsoft</a>, <a href="https://esa-worldcover.org">ESA WorldCover</a>, <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a></div>
+<script src="three.min.js"></script>
+<script src="map.js"></script>
+<script src="terrain.js"></script>
+<script src="village.js"></script>
+<script src="overrides.js"></script>
+<script src="world.js"></script>
+<script src="details.js"></script>
+<script src="sim.js"></script>
+</body>
+</html>
