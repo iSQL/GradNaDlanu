@@ -72,7 +72,7 @@ export interface OpstinaConfig {
   /** Početni centar i zoom mape, pre nego što se uklopi u biračka mesta. */
   center: [number, number];
   zoom: number;
-  /** Dugme "Čeklista" (lib/ceklistaBO.ts) ispod naslova. */
+  /** Dugme "Uputstva" (lib/ceklistaBO.ts) ispod naslova. */
   ceklista?: boolean;
 }
 

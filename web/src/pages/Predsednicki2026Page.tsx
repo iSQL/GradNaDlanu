@@ -109,7 +109,8 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
     [mestaRaw],
   );
   const samoVodje = params.get('funkcija') === 'predsednici';
-  const ceklistaTab = opstina.ceklista ? params.get('ceklista') : null;
+  // `ceklista` je staro ime parametra, već podeljeni linkovi i dalje rade.
+  const ceklistaTab = opstina.ceklista ? (params.get('uputstva') ?? params.get('ceklista')) : null;
   const selBroj = Number(params.get('bm')) || null;
 
   const mapRef = useRef<HTMLDivElement>(null);
@@ -158,8 +159,9 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
     setParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (tab === null) next.delete('ceklista');
-        else next.set('ceklista', tab);
+        next.delete('ceklista');
+        if (tab === null) next.delete('uputstva');
+        else next.set('uputstva', tab);
         return next;
       },
       { replace },
@@ -261,7 +263,7 @@ export function Predsednicki2026Page({ opstina: opstinaId }: { opstina: OpstinaI
             {opstina.ceklista && (
               <button className="bo-cek-btn" onClick={() => setCeklista('', false)}>
                 <IconChecklist />
-                Čeklista
+                Uputstva
               </button>
             )}
           </div>

@@ -7,8 +7,8 @@ export interface CekStavka {
   tekst: string;
   /** Istaknuto u originalnom dokumentu. */
   vazno?: boolean;
-  /** Prikaz uz stavku: kartice materijala za predaju. */
-  prikaz?: 'materijal';
+  /** Prikaz uz stavku: kartice materijala za predaju ili spisak za pakovanje. */
+  prikaz?: 'materijal' | 'pakovanje';
 }
 
 export interface CekGrupa {
@@ -173,7 +173,10 @@ export const CEK_FAZE: CekFaza[] = [
         naslov: 'Pakovanje',
         stavke: [
           { tekst: 'Svi listići i kontrolni list u propisanim, označenim i zapečaćenim kovertama' },
-          { tekst: 'Razdvojeno šta ide u vreću, a šta van nje; zatvornica i evidencije sačuvane' },
+          {
+            tekst: 'Razdvojeno šta ide u vreću, a šta van nje; zatvornica i evidencije sačuvane',
+            prikaz: 'pakovanje',
+          },
         ],
       },
       {
@@ -204,6 +207,40 @@ export const CEK_MATERIJAL = [
   { naziv: 'Zapisnik', stanje: 'popunjen i potpisan' },
   { naziv: 'Koverte', stanje: 'zatvorene i zapečaćene gde treba' },
 ];
+
+// Iz RIK-ovog "Priručnika za rad biračkih odbora 2026", poglavlja 10.5 i 11 (str. 79 do 83).
+// Priručnik je izdat za parlamentarne izbore 25. 10. 2026, zato izvor piše i na stranici.
+export const CEK_PAKOVANJE = {
+  uVrecu: [
+    'Koverta sa Kontrolnim listom za proveru ispravnosti glasačke kutije',
+    'Koverta sa neupotrebljenim glasačkim listićima',
+    'Koverta sa važećim glasačkim listićima',
+    'Koverta sa nevažećim glasačkim listićima',
+    'Sigurnosna zatvornica kojom je vreća bila zapečaćena pre glasanja',
+    'Zavezana kesa ili manja vreća: sprejevi, UV lampe i kancelarijski materijal, uključujući makaze',
+  ],
+  vanVrece: [
+    'Zapisnik o radu biračkog odbora, prvi (originalni) i drugi primerak, sa posebnim ispravama sa primedbama ako ih ima',
+    'Zapisnik o posmatračima, prvi (originalni) i drugi primerak',
+    'Izvod iz biračkog spiska, sa spiskom naknadnih promena i posebnim izvodom za Vojsku Srbije ako postoje',
+    'Koverta sa potvrdama o izbornom pravu za glasanje van biračkog mesta, potpisanim i nepotpisanim',
+    'Evidencije o prisutnosti članova i zamenika, po jedan primerak za stalni i prošireni sastav',
+    'Primerak zapisnika o primopredaji posle glasanja, kad se sačini u LIK-u',
+  ],
+  uprava: [
+    'Glasačka kutija',
+    'Kartonski paravani i paravani u obliku kabine',
+    'Sprejevi, UV lampe, pribor za pisanje i makaze (iz zavezane kese)',
+    'Identifikacione kartice članova sa štipaljkama',
+    'Po još jedan primerak evidencija o prisutnosti',
+  ],
+  koverte:
+    'Na svakoj koverti piše sadržaj, naziv opštine i broj biračkog mesta. Sve koverte se pečate nalepnicom.',
+  nepotpisana:
+    'Ako potvrda za glasanje van BM nije potpisana, koverat sa tim listićem se ne otvara, već ide u kovertu sa neupotrebljenim listićima.',
+  izvor:
+    'Prema Priručniku za rad biračkih odbora RIK-a, izdatom za parlamentarne izbore 25. oktobra 2026. (str. 48 i 79 do 83). U slučaju nedoumice pitajte LIK.',
+};
 
 export const CEK_PODSETNIK = {
   pravila: [

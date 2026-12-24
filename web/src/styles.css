@@ -8074,7 +8074,7 @@ button { font-family: inherit; }
   .bo-map-btn { display: none; }
 }
 
-/* Dugme "Čeklista" uz naslov. */
+/* Dugme "Uputstva" uz naslov. */
 .bo-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
 .bo-title-row h1 { margin: 0; }
 .bo-cek-btn {
@@ -8282,6 +8282,15 @@ html:has(.bo-dialog[open]) { overflow: hidden; }
 .cek-material { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; padding: 0 0 14px 36px; }
 .cek-material li { padding: 10px 12px; background: var(--paper); border-radius: 10px; font-size: 13.5px; line-height: 1.4; }
 .cek-material strong { display: block; color: var(--navy); }
+/* Spisak za pakovanje: šta ide u vreću, a šta van nje. */
+.cek-pack { padding: 0 0 18px 36px; }
+.cek-pack .cek-box { font-size: 14px; padding: 14px 18px; }
+.cek-pack .cek-call-grid .cek-box { margin-top: 0; }
+.cek-pack h5 { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--navy); }
+.cek-box.is-in { background: rgba(107, 142, 90, 0.2); }
+.cek-box.is-out { background: rgba(181, 83, 42, 0.13); }
+.cek-pack .cek-note { font-size: 13.5px; font-weight: 500; }
+.cek-source { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
 .cek-flow { list-style: none; counter-reset: korak; display: flex; margin: 10px 0 12px; padding: 0; }
 .cek-flow li {
   position: relative;
@@ -8364,5 +8373,7 @@ html:has(.bo-dialog[open]) { overflow: hidden; }
   .cek-flow li { font-size: 12px; }
   .cek-rules { columns: 1; }
   .cek-call-grid { grid-template-columns: 1fr; gap: 0; }
+  .cek-pack { padding-left: 0; }
+  .cek-pack .cek-call-grid { gap: 14px; }
   .cek-foot { padding-left: 18px; padding-right: 18px; }
 }

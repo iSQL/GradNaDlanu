@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   CEK_FAZE,
   CEK_MATERIJAL,
+  CEK_PAKOVANJE,
   CEK_PODSETNIK,
   CEK_REDOSLED,
   PODSETNIK_ID,
@@ -15,6 +16,32 @@ import { BoDialog } from './BoDialog';
 
 const TABS = [...CEK_FAZE.map((f) => f.id), PODSETNIK_ID];
 const UKUPNO = CEK_FAZE.reduce((n, f) => n + stavkeFaze(f).length, 0);
+
+function SpisakPakovanja() {
+  const p = CEK_PAKOVANJE;
+  const lista = (naslov: string, stavke: string[], cls: string) => (
+    <section className={`cek-box ${cls}`}>
+      <h5>{naslov}</h5>
+      <ul>
+        {stavke.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+    </section>
+  );
+  return (
+    <div className="cek-pack">
+      <div className="cek-call-grid">
+        {lista('Ide u vreću', p.uVrecu, 'is-in')}
+        {lista('Ne ide u vreću, nosi se odvojeno', p.vanVrece, 'is-out')}
+      </div>
+      {lista('Posle predaje LIK-u, opštinskoj upravi se vraća', p.uprava, '')}
+      <p className="cek-note">{p.koverte}</p>
+      <p className="cek-note">{p.nepotpisana}</p>
+      <p className="cek-source">{p.izvor}</p>
+    </div>
+  );
+}
 
 function Podsetnik() {
   const p = CEK_PODSETNIK;
@@ -109,6 +136,7 @@ function Faza({
                     <input type="checkbox" checked={on} onChange={() => toggle(id)} />
                     <span>{s.tekst}</span>
                   </label>
+                  {s.prikaz === 'pakovanje' && <SpisakPakovanja />}
                   {s.prikaz === 'materijal' && (
                     <ul className="cek-material">
                       {CEK_MATERIJAL.map((m) => (
