@@ -11,8 +11,10 @@ import {
   stavkeFaze,
   ucitajCeklistu,
   type CekFaza,
+  type CekStavka,
 } from '../lib/ceklistaBO';
 import { BoDialog } from './BoDialog';
+import { Lampica } from './Lampica';
 
 const TABS = [...CEK_FAZE.map((f) => f.id), PODSETNIK_ID];
 const UKUPNO = CEK_FAZE.reduce((n, f) => n + stavkeFaze(f).length, 0);
@@ -45,15 +47,21 @@ function SpisakPakovanja() {
 
 function Podsetnik() {
   const p = CEK_PODSETNIK;
+  const red = (s: CekStavka) => (
+    <li key={s.tekst}>
+      <span className="cek-tip-row">
+        <span>{s.tekst}</span>
+        <Lampica pravilo={s.prirucnik} stavka={s.tekst} />
+      </span>
+    </li>
+  );
   return (
     <>
       <h3 className="cek-title">Podsetnik</h3>
       <section className="cek-box is-main">
         <h4>Šest pravila koja važe ceo dan</h4>
         <ol className="cek-rules">
-          {p.pravila.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
+          {p.pravila.map(red)}
         </ol>
       </section>
       <div className="cek-call-grid">
@@ -65,17 +73,13 @@ function Podsetnik() {
             </a>
           </h4>
           <ul>
-            {p.policija.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
+            {p.policija.map(red)}
           </ul>
         </section>
         <section className="cek-box is-lik">
           <h4>Zovite LIK</h4>
           <ul>
-            {p.lik.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
+            {p.lik.map(red)}
           </ul>
         </section>
       </div>
@@ -83,9 +87,7 @@ function Podsetnik() {
       <section className="cek-box">
         <h4>Zapisnik</h4>
         <ul>
-          {p.zapisnik.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
+          {p.zapisnik.map(red)}
         </ul>
       </section>
       <p className="cek-note is-strong">{p.nepredvidjeno}</p>
@@ -132,10 +134,16 @@ function Faza({
               const on = done.has(id);
               return (
                 <li key={id}>
-                  <label className={`cek-item ${on ? 'is-done' : ''} ${s.vazno ? 'is-key' : ''}`}>
-                    <input type="checkbox" checked={on} onChange={() => toggle(id)} />
-                    <span>{s.tekst}</span>
-                  </label>
+                  <div className="cek-row">
+                    <label className={`cek-item ${on ? 'is-done' : ''} ${s.vazno ? 'is-key' : ''}`}>
+                      <input type="checkbox" checked={on} onChange={() => toggle(id)} />
+                      <span>{s.tekst}</span>
+                    </label>
+                    <Lampica pravilo={s.prirucnik} stavka={s.tekst} />
+                  </div>
+                  {s.prirucnik.odnos === 'odstupa' && (
+                    <p className="cek-differs">Priručnik kaže drugačije, pogledajte lampicu.</p>
+                  )}
                   {s.prikaz === 'pakovanje' && <SpisakPakovanja />}
                   {s.prikaz === 'materijal' && (
                     <ul className="cek-material">
@@ -273,6 +281,10 @@ export default function CeklistaBO({
         ) : (
           <Podsetnik />
         )}
+        <p className="cek-source">
+          Lampica pokazuje skraćeno pravilo iz Priručnika RIK-a za parlamentarne izbore 25. oktobra 2026. Siva lampica
+          znači da priručnik tu stavku ne propisuje. U slučaju nedoumice pitajte LIK.
+        </p>
         <div className="cek-saved">
           <span>Štiklirano se pamti samo na ovom uređaju.</span>
           {gotovo > 0 &&
